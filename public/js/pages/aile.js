@@ -649,7 +649,9 @@ async function terminer() {
   // Combat final dans la page (défi KPS) ; toujours passable, jamais bloquant
   const combat = await lancerCombat({ aile, jetons: etat.jetons, lues: etat.lues.size });
   const bonus = combat.victoire ? (aile === 'futur' ? 500 : 300) + combat.vies * 50 : 0;
-  const score = Math.max(0, Math.round(1000 + etat.lues.size * 40 + etat.portes * 10 + etat.jetons * 5 - temps * 2 + bonus));
+  // Les salles découvertes (et non les portes franchies) rapportent des points : impossible de gonfler
+  // son score en faisant des allers-retours entre deux salles.
+  const score = Math.max(0, Math.round(1000 + etat.lues.size * 40 + etat.visitees.size * 10 + etat.jetons * 5 - temps * 2 + bonus));
 
   // Progression locale (jamais envoyée) : parties, œuvres déjà vues, Pingu battus
   const progression = lire(CLES.progression, {});
@@ -668,7 +670,7 @@ async function terminer() {
     ? `Pingu vaincu : +${bonus} points.${battus.passe && battus.futur ? ' Tu as battu les deux Pingu : les souvenirs de 2006 à 2046 sont sauvés. Fin spéciale débloquée, merci d’avoir sauvé le musée !' : ''}`
     : combat.passe ? 'Combat contre Pingu passé : pas de bonus cette fois.' : 'Pingu a gagné ce combat : pas de bonus cette fois.';
   $('#fin').classList.toggle('fin-speciale', Boolean(battus.passe && battus.futur && combat.victoire));
-  $('#fin-stats').textContent = `Temps : ${formatTemps(temps)} · Portes franchies : ${etat.portes} · Œuvres : ${etat.lues.size}/${toutesOeuvres.length} · Jetons : ${etat.jetons} · Clics : ${etat.clics}`;
+  $('#fin-stats').textContent = `Temps : ${formatTemps(temps)} · Salles découvertes : ${etat.visitees.size}/${lab.cellules.length} · Portes franchies : ${etat.portes} · Œuvres : ${etat.lues.size}/${toutesOeuvres.length} · Jetons : ${etat.jetons} · Clics : ${etat.clics}`;
   monterFormulaireScore($('#fin-formulaire'), score, aile);
   const autre = aile === 'passe' ? 'futur' : 'passe';
   $('#autre-aile').href = `?aile=${autre}`;

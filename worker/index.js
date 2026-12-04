@@ -133,7 +133,9 @@ async function ajouterScore(request, env, ctx) {
 // l:<page>         -> métadonnées { t: date de la dernière vue, à la minute } (preuve de la visite témoin)
 async function compterVisite(request, env) {
   const { page } = await lireCorps(request);
-  const chemin = typeof page === 'string' ? page.replace(/index\.html$/, '') : '';
+  // Cloudflare sert /pages/aile.html à l'adresse /pages/aile : on compte les deux sous le même nom
+  let chemin = typeof page === 'string' ? page.replace(/index(\.html)?$/, '') : '';
+  if (/^\/pages\/[a-z0-9-]{1,40}$/.test(chemin)) chemin += '.html';
   if (!PAGE_VALIDE.test(chemin)) throw new ErreurClient('Page inconnue.');
 
   const maintenant = new Date().toISOString();

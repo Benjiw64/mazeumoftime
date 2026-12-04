@@ -67,12 +67,14 @@ for (const [cle, { value, metadata }] of env.KV.donnees) {
 assert.equal((await appel('/api/visite', 'POST', { page: '/' })).status, 204);
 assert.equal((await appel('/api/visite', 'POST', { page: '/pages/classement.html' })).status, 204);
 assert.equal((await appel('/api/visite', 'POST', { page: '/' })).status, 204);
+assert.equal((await appel('/api/visite', 'POST', { page: '/pages/classement' })).status, 204); // adresse sans .html
 assert.equal((await appel('/api/visite', 'POST', { page: '/../../etc' })).status, 400);
 const stats = await (await appel('/api/stats')).json();
 const accueil = stats.pages.find((p) => p.page === '/');
 assert.equal(accueil.total, 2);
 assert.equal(accueil.aujourdhui, 2);
 assert.match(accueil.derniereVisite, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/);
+assert.equal(stats.pages.find((p) => p.page === '/pages/classement.html').total, 2);
 
 await Promise.all(attentes);
 console.log('Tous les tests passent.');
