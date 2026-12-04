@@ -33,7 +33,7 @@ docs/            Registre des traitements, dossier de conformité, guides jury
 
 Tout est dans `public/assets/data/oeuvres.json`. Chaque œuvre a :
 - `type` : `sante`, `espace`, `science`, `numerique`, `communication`, `climat`, `energie`, `societe` ou `a-definir` (liste et icônes dans `js/modules/catalogue.js`) ;
-- `rarete` : `commune`, `rare`, `epique` ou `legendaire` (+0, +1, +1 ou +2 améliorations à la lecture) ;
+- `rarete` : `commune`, `rare`, `epique` ou `legendaire` (+0, +0, +1 ou +2 améliorations à la lecture) ;
 - `salle` : une des périodes listées en haut du fichier ; `interaction` : lecture chronométrée ou quiz.
 
 Les 12 œuvres de l'aile Futur sont des **fiches provisoires** (`"provisoire": true`) en attendant les textes de l'équipe : remplacer titre, auteur, description, anecdote, type et rareté, puis retirer `provisoire`. Garder des faits exacts pour l'aile Passé ; en cas de doute, mettre `"verifie": false` (le site affiche alors « [À VÉRIFIER] »).

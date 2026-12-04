@@ -9,7 +9,7 @@ Un labyrinthe 2D de salles de musée, généré à chaque partie : 5×5 pour l'a
 - **La plupart des salles sont vides** : une salle contient au plus une œuvre tant que c'est possible.
 
 ## Le choix central : se renforcer ou foncer
-Aucune porte n'est verrouillée : on peut courir droit à la sortie. Mais chaque œuvre lue en chemin donne des **améliorations** pour le combat final contre Pingu, à répartir entre **dégâts**, **vie** et **vitesse** (4 au maximum chacune). Celui qui fonce arrive lent et fragile ; celui qui explore arrive fort mais avec un chrono plus long, et le temps fait baisser le score.
+Aucune porte n'est verrouillée : on peut courir droit à la sortie. Mais chaque œuvre lue en chemin donne des **améliorations** pour le combat final contre Pingu, à répartir entre **dégâts**, **vie** et **vitesse** (10 au maximum chacune). Celui qui fonce arrive lent et fragile ; celui qui explore arrive fort mais avec un chrono plus long, et le temps fait baisser le score.
 
 ## Commandes : uniquement au toucher
 - On touche (ou clique) une salle voisine sur le plan pour s'y rendre. Il n'y a aucun raccourci clavier.
@@ -28,7 +28,7 @@ Ajouter `&graine=123456` à l'adresse (la graine est affichée dans le tableau d
 Une porte mystère change d'effet une seule fois (elle devient ensuite une porte ordinaire) : le joueur peut planifier son chemin.
 
 ## Séquence secrète : la Rose des vents
-Franchir quatre portes d'affilée dans les quatre directions (Nord, Sud, Est, Ouest, dans n'importe quel ordre) rapporte 2 améliorations. C'est une surprise que rien n'annonce, et elle ne se déclenche qu'une fois par partie, pour qu'on ne puisse pas en gagner en tournant en rond.
+Franchir quatre portes d'affilée dans les quatre directions (Nord, Sud, Est, Ouest, dans n'importe quel ordre) rapporte 1 amélioration. C'est une surprise que rien n'annonce, et elle ne se déclenche qu'une fois par partie, pour qu'on ne puisse pas en gagner en tournant en rond.
 
 ## Murs destructibles
 Certains murs intérieurs sont fissurés, ce qui se voit sur le plan (pointillés, icône ⛏). Ils ne relient que des salles de périodes identiques ou voisines. Toucher la salle de l'autre côté casse le mur contre 5 secondes au chronomètre et crée un raccourci. Les murs pleins sont indestructibles.

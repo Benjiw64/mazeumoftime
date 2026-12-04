@@ -6,7 +6,7 @@ Site : https://mazeumoftime.musee-2046.workers.dev · Dépôt : https://github.c
 Dans notre musée-labyrinthe, lire une œuvre rend le visiteur plus fort pour le combat final. Le casino lui propose de **jouer ces améliorations en quitte ou double** : un vrai choix entre sécurité et risque, sans argent réel et sans rien à acheter.
 
 ## Le casino détourné
-- **On mise des connaissances, pas de l'argent.** Lire une œuvre (temps de lecture minimum ou mini-quiz, une seule fois par œuvre) rapporte des **améliorations** pour le combat contre Pingu : dégâts, vie, vitesse. La rareté de l'œuvre en ajoute : +1 pour une rare ou une épique, +2 pour une légendaire. Pour avoir de quoi jouer, il faut donc s'instruire.
+- **On mise des connaissances, pas de l'argent.** Lire une œuvre (temps de lecture minimum ou mini-quiz, une seule fois par œuvre) rapporte des **améliorations** pour le combat contre Pingu : dégâts, vie, vitesse. Une lecture rapporte 1 amélioration, un quiz réussi 2 ; la rareté en ajoute (+1 pour une épique, +2 pour une légendaire). Chaque force monte jusqu'à 10. Pour avoir de quoi jouer, il faut donc s'instruire.
 - **Après chaque lecture**, le visiteur choisit : « Garder » ses améliorations, ou « Quitte ou double au casino ». Le casino est facultatif ; il ne bloque jamais la progression.
 - **Trois jeux**, avec les probabilités **toujours affichées avant de jouer** (valeurs de l'aile Passé, sans ajustement de l'IA) :
 

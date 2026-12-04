@@ -64,12 +64,15 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
     const futur = aile === 'futur';
     const reduit = animationsReduites();
     const tempo = reduit ? 0.75 : 1;
-    // Sans amélioration : 2 vies, 1 dégât, lent (150 px/s) et un tir toutes les 0,65 s
-    const niveau = (f) => Math.max(0, Math.min(4, Number(forces[f]) || 0));
-    const viesMax = 2 + niveau('vies');
-    const degats = 1 + niveau('degats');
-    const vitesseMarche = 150 + 25 * niveau('vitesse');
-    const cadenceTir = 0.65 - 0.06 * niveau('vitesse');
+    // Forces de 0 à 10. Sans amélioration : 2 vies, 1 dégât, lent (150 px/s), un tir toutes les 0,65 s.
+    // À 10 : 7 vies, 5 dégâts, 250 px/s, un tir toutes les 0,41 s.
+    const FORCE_MAX = 10;
+    const niveau = (f) => Math.max(0, Math.min(FORCE_MAX, Number(forces[f]) || 0));
+    const viesMax = 2 + Math.floor(niveau('vies') / 2);
+    const degats = Math.round((1 + 0.4 * niveau('degats')) * 10) / 10;
+    const vitesseMarche = 150 + 10 * niveau('vitesse');
+    const cadenceTir = 0.65 - 0.024 * niveau('vitesse');
+    const affichage = (x) => String(x).replace('.', ',');
     const html = document.documentElement;
     const ancienOverflow = html.style.overflow;
 
@@ -79,8 +82,11 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
     const pingu = el('div', { class: 'pingu-boss', 'aria-hidden': 'true' });
     pingu.append(dessinerPingu(futur));
     // Un <progress> détourné en barre de vie du boss
+    // En haut : la vie de Pingu (avec son nom). En bas, près du joueur : ses propres stats.
+    const bandeauPingu = el('div', { class: 'pingu-bandeau' });
     const barre = el('progress', { class: 'pingu-pv', max: N.pv, value: N.pv, 'aria-label': `Points de vie de ${N.nom}` });
-    const vies = el('p', { class: 'pingu-vies' });
+    bandeauPingu.append(el('span', { class: 'pingu-nom' }, N.nom), barre);
+    const vies = el('p', { class: 'pingu-vies', 'aria-label': 'Tes statistiques' });
     const statut = el('p', { class: 'pingu-statut', role: 'status', 'aria-live': 'polite' });
     const panneau = el('div', { class: 'pingu-panneau', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pingu-titre' });
     const commandes = el('div', { class: 'pingu-commandes', role: 'group', 'aria-label': 'Commandes tactiles du combat' });
@@ -93,7 +99,7 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
     const bPause = el('button', { type: 'button' }, 'Pause');
     bPause.addEventListener('click', () => pause());
     commandes.append(bPause);
-    arene.append(barre, vies, statut, joueur, pingu, commandes, panneau);
+    arene.append(bandeauPingu, vies, statut, joueur, pingu, commandes, panneau);
 
     // ───── État ─────
     const touches = new Set();
@@ -240,7 +246,7 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
           barre.value = P.pv;
           jouerSon('jeton');
           const palier = Math.ceil((P.pv / N.pv) * 4);
-          if (palier < dernierPalier) { dernierPalier = palier; if (P.pv > 0) dire(`${N.nom} : ${P.pv} points de vie sur ${N.pv}.`); }
+          if (palier < dernierPalier) { dernierPalier = palier; if (P.pv > 0) dire(`${N.nom} : ${Math.ceil(P.pv)} points de vie sur ${N.pv}.`); }
           if (P.pv <= 0) finir(true);
           return false;
         }
@@ -255,7 +261,7 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
       pingu.style.transform = `translate(${P.x}px, ${P.y}px)`;
       pingu.classList.toggle('glitch', P.glitch > 0 && !reduit);
       for (const p of [...boules, ...tirs]) p.n.style.transform = `translate(${p.x - p.r}px, ${p.y - p.r}px)`;
-      vies.textContent = `${'♥'.repeat(J.vies)}${'♡'.repeat(Math.max(0, viesMax - J.vies))} · ${degats} dégât${degats > 1 ? 's' : ''} par tir · ⏱ ${Math.ceil(restant)} s`;
+      vies.textContent = `Toi : ${'♥'.repeat(J.vies)}${'♡'.repeat(Math.max(0, viesMax - J.vies))} · ⚔ ${affichage(degats)} par tir · ≫ ${niveau('vitesse')}/${FORCE_MAX} · ⏱ ${Math.ceil(restant)} s`;
     }
 
     // ───── Panneaux (intro, pause, fin) ─────
@@ -293,7 +299,7 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
         'La page devient l’arène : les titres sont des plateformes, les paragraphes, les cases du plan et le tableau de bord te protègent de ses boules de neige (ils cèdent après deux impacts) et les boutons sont des tremplins.',
         niveau('vies') + niveau('degats') + niveau('vitesse') === 0
           ? `Tu n’as pris aucune amélioration en route : ${viesMax} vies, ${degats} dégât par tir, et tu es lent. Bon courage…`
-          : `Tes améliorations : ${viesMax} vies, ${degats} dégât${degats > 1 ? 's' : ''} par tir, vitesse ${niveau('vitesse')}/4.`,
+          : `Tes améliorations : ${viesMax} vies, ${affichage(degats)} dégât${degats > 1 ? 's' : ''} par tir, vitesse ${niveau('vitesse')}/${FORCE_MAX}.`,
         `Le combat dure au plus ${N.duree} secondes, avec une seule revanche possible.`,
         'Commandes : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d’une plateforme, X ou K pour lancer un jeton, Échap pour la pause. Boutons tactiles en bas de l’écran.',
       ];

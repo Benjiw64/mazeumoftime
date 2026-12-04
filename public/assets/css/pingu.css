@@ -19,13 +19,15 @@
 .boule { background: #eef6ff; box-shadow: 0 0 0 2px #7fb3ff; }
 .jeton-vol { background: var(--lune); box-shadow: 0 0 0 2px #b8860b; }
 
-.pingu-pv { top: 8px; left: 50%; transform: translateX(-50%); width: min(60vw, 420px); height: 14px; accent-color: var(--danger); }
+.pingu-bandeau { top: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.7rem; background: rgb(0 0 0 / .78); color: #fff; font-family: var(--machine); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.pingu-bandeau .pingu-pv { position: static; width: min(50vw, 360px); height: 12px; accent-color: var(--danger); }
 .pingu-vies, .pingu-statut {
   left: 50%; transform: translateX(-50%); max-width: 92vw;
   background: rgb(0 0 0 / .78); color: #fff; padding: .15rem .7rem; border-radius: 8px; font-weight: 700; text-align: center;
 }
-.pingu-vies { top: 28px; }
-.pingu-statut { bottom: 68px; }
+.pingu-vies { bottom: 64px; right: 8px; left: auto; transform: none; text-align: right; }
+.pingu-nom { white-space: nowrap; }
+.pingu-statut { bottom: 104px; }
 .pingu-statut:empty { display: none; }
 
 .pingu-commandes { bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: .4rem; pointer-events: auto; }

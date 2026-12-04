@@ -99,7 +99,7 @@ function dire(message, type = 'info', anomalie = null) {
 
 // ───────── Améliorations pour le combat final (remplacent les jetons) ─────────
 // Sans amélioration, le visiteur arrive devant Pingu lent et fragile.
-const FORCE_MAX = 4;
+const FORCE_MAX = 10;
 const NOMS_FORCES = { degats: '⚔ Dégâts', vies: '♥ Vie', vitesse: '≫ Vitesse' };
 
 function gagnerPoints(n, raison = '') {
@@ -458,7 +458,7 @@ function traverser(dir) {
   if (!roseTrouvee && new Set(directions).size === 4) {
     roseTrouvee = true;
     jouerSon('jackpot');
-    gagnerPoints(2, 'Rose des vents ! Nord, Sud, Est et Ouest d’affilée (une seule fois par partie) :');
+    gagnerPoints(1, 'Rose des vents ! Nord, Sud, Est et Ouest d’affilée (une seule fois par partie) :');
     directions = [];
   }
   rafraichir();

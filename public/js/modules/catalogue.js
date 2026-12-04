@@ -14,7 +14,7 @@ export const TYPES = {
 
 export const RARETES = {
   commune: { nom: 'commune', bonus: 0 },
-  rare: { nom: 'rare', bonus: 1 },
+  rare: { nom: 'rare', bonus: 0 },
   epique: { nom: 'épique', bonus: 1 },
   legendaire: { nom: 'légendaire', bonus: 2 },
 };
