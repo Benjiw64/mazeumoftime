@@ -1,4 +1,4 @@
-name = "musee-2046"
+name = "mazeumoftime"
 main = "worker/index.js"
 compatibility_date = "2025-11-01"
 
@@ -17,4 +17,4 @@ enabled = false
 # puis coller l'identifiant obtenu ci-dessous.
 [[kv_namespaces]]
 binding = "KV"
-id = "A_REMPLACER_PAR_L_ID_DU_NAMESPACE"
+id = "1d04f8c9efff4974b189dc133a98ba0a" # identifiant public, ce n'est pas un secret
