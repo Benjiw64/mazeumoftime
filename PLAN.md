@@ -17,7 +17,7 @@ Le classement public de 30 jours impose un petit stockage côté serveur. Choix 
 
 | Sujet | Hypothèse |
 |---|---|
-| Équipe | 4 personnes actives, JS intermédiaire. Nom : `[NOM ÉQUIPE]` |
+| Équipe | 4 personnes actives, JS intermédiaire. Nom : `Katavicular Mogged` |
 | Hébergement | GitHub Pages, site **100 % statique** |
 | Serveur / base de données | **Aucun**. Pas de compte, pas de base, pas de Node/Socket.IO |
 | Licence | MIT |

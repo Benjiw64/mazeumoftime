@@ -110,16 +110,27 @@ function visuel(oeuvre, classe = '', variation = 0) {
   };
   let h = 0;
   for (const ch of oeuvre.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  // Planche imprimée : fond papier teinté, deux formes en aplat, l'année en grand, le type dans le coin.
+  // (variation change les teintes : c'est ce qu'utilise l'anomalie B2)
   const teinte = (h + variation * 70) % 360;
-  const svg = creer('svg', { viewBox: '0 0 100 50', class: `visuel ${classe}`, 'aria-hidden': 'true' });
+  const encre = '#1d1b17';
+  const svg = creer('svg', { viewBox: '0 0 100 56', class: `visuel ${classe}`, 'aria-hidden': 'true' });
+  const forme = h % 3;
   svg.append(
-    creer('rect', { width: 100, height: 50, rx: 6, fill: `hsl(${teinte} 55% 22%)` }),
-    creer('circle', { cx: 15 + (h % 70), cy: 25, r: 16, fill: `hsl(${(teinte + 50) % 360} 80% 60%)`, opacity: 0.8 }),
-    creer('rect', { x: (h >> 3) % 70, y: 30, width: 30, height: 8, rx: 4, fill: `hsl(${(teinte + 180) % 360} 70% 70%)`, opacity: 0.7 }),
+    creer('rect', { width: 100, height: 56, fill: `hsl(${teinte} 30% 84%)` }),
+    forme === 0
+      ? creer('circle', { cx: 62 + (h % 18), cy: 22, r: 17, fill: `hsl(${teinte} 42% 38%)` })
+      : forme === 1
+        ? creer('rect', { x: 52 + (h % 14), y: 6, width: 30, height: 30, fill: `hsl(${teinte} 42% 38%)` })
+        : creer('polygon', { points: `${55 + (h % 12)},40 ${75 + (h % 12)},4 ${95},40`, fill: `hsl(${teinte} 42% 38%)` }),
+    creer('rect', { x: 30 + (h % 16), y: 2, width: 3, height: 30, fill: `hsl(${(teinte + 170) % 360} 60% 48%)` }),
+    creer('rect', { x: 2, y: 2, width: 96, height: 52, fill: 'none', stroke: encre, 'stroke-width': 0.6 }),
   );
-  const texte = creer('text', { x: 50, y: 31, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#fff' });
-  texte.textContent = String(oeuvre.annee);
-  svg.append(texte);
+  const annee = creer('text', { x: 7, y: 50, 'font-size': 17, 'font-family': 'Palatino Linotype, Palatino, Georgia, serif', 'font-weight': 600, fill: encre });
+  annee.textContent = String(oeuvre.annee);
+  const symbole = creer('text', { x: 92, y: 50, 'text-anchor': 'end', 'font-size': 9, 'font-family': 'Consolas, monospace', fill: encre });
+  symbole.textContent = typeDe(oeuvre).icone;
+  svg.append(annee, symbole);
   return svg;
 }
 

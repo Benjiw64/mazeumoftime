@@ -1,6 +1,6 @@
 # Musée des réussites de l'Humanité · 2006 → 2046
 
-Projet de la Nuit de l'Info 2026 par [NOM ÉQUIPE]. Un labyrinthe-musée des innovations de 2006 à 2046 : chaque porte se gagne au casino avec des jetons de curiosité, des anomalies se cachent dans les salles, et Pingu attend au bout de chaque aile.
+Projet de la Nuit de l'Info 2026 par Katavicular Mogged. Un labyrinthe-musée des innovations de 2006 à 2046 : chaque porte se gagne au casino avec des jetons de curiosité, des anomalies se cachent dans les salles, et Pingu attend au bout de chaque aile.
 
 Site en ligne : https://mazeumoftime.musee-2046.workers.dev · Licence : MIT (code) · Ressources : toutes créées par l'équipe (voir `CREDITS.md`)
 

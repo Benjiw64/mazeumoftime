@@ -1,7 +1,7 @@
 # Conforme by design · dossier de conformité
 
 > Contenu du PDF pour le défi de l'IUT de Bayonne (4 pages maximum). Exporter ce fichier en PDF après avoir remplacé les crochets.
-> Équipe : [NOM ÉQUIPE] · Établissement : [ÉTABLISSEMENT] · Contact : [EMAIL DE CONTACT]
+> Équipe : Katavicular Mogged · Contact : benjamin.capiton64@gmail.com
 
 ## 1. Le site et ses statistiques
 
@@ -13,7 +13,7 @@
 
 ## 2. Registre des traitements (art. 30 RGPD)
 
-Responsable de traitement : [NOM ÉQUIPE], [ÉTABLISSEMENT]. Un seul sous-traitant : **Cloudflare, Inc.**, hébergement et stockage clé-valeur, données hébergées aux États-Unis et dans le réseau mondial de Cloudflare ; cadre de transfert : Data Privacy Framework [À VÉRIFIER].
+Responsable de traitement : Katavicular Mogged (directeur de la publication : Benjamin CAPITON). Un seul sous-traitant : **Cloudflare, Inc.**, hébergement et stockage clé-valeur, données hébergées aux États-Unis et dans le réseau mondial de Cloudflare ; cadre de transfert : Data Privacy Framework [À VÉRIFIER].
 
 | # | Traitement | Finalité | Base légale | Données | Durée | Destinataires |
 |---|---|---|---|---|---|---|
@@ -69,4 +69,4 @@ Preuve : la Content-Security-Policy `default-src 'self'` dans `public/_headers` 
 - [ ] Le test de visite apparaît bien dans les statistiques.
 - [ ] Un pseudo publié apparaît dans le classement, et aucune donnée n'est ajoutée dans localStorage à ce moment-là.
 - [ ] Les mentions légales indiquent l'éditeur, le directeur de publication et l'hébergeur Cloudflare avec son adresse (art. 6 LCEN).
-- [ ] Tous les crochets [À VÉRIFIER] et [NOM ÉQUIPE] sont remplacés dans le site et dans ce PDF.
+- [ ] Tous les crochets [À VÉRIFIER] et Katavicular Mogged sont remplacés dans le site et dans ce PDF.

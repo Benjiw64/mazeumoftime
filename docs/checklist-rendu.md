@@ -2,8 +2,8 @@
 
 ## À remplir par l'équipe
 - [x] Adresse du site (https://mazeumoftime.musee-2046.workers.dev) et du dépôt (https://github.com/Benjiw64/mazeumoftime) reportées partout.
-- [ ] Remplacer `[NOM ÉQUIPE]`, `[ÉTABLISSEMENT]` et `[EMAIL DE CONTACT]` partout (rechercher « [ » dans `public/` et `docs/`).
-- [ ] Mentions légales : directeur de publication, et adresse de l'hébergeur Cloudflare, Inc.
+- [x] Nom d'équipe, e-mail de contact et directeur de la publication remplis.
+- [ ] Mentions légales : vérifier l'adresse de l'hébergeur Cloudflare, Inc.
 - [ ] Vérifier sur la politique de Cloudflare la durée de conservation des IP et le cadre de transfert, puis retirer les mentions [À VÉRIFIER].
 - [ ] Remplacer les 12 fiches provisoires de l'aile Futur dans `oeuvres.json` (voir le README).
 

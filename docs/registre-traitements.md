@@ -2,7 +2,7 @@
 
 Ce document décrit ce que fait réellement le code (état au rendu : phases 1 à 6). Il sert de base à la politique de confidentialité et au PDF du défi « Conforme by design ». **À mettre à jour à chaque nouvelle fonctionnalité.**
 
-Responsable du traitement : [NOM ÉQUIPE], [ÉTABLISSEMENT], [EMAIL DE CONTACT].
+Responsable du traitement : Katavicular Mogged (Benjamin CAPITON), benjamin.capiton64@gmail.com.
 Unique prestataire : **Cloudflare, Inc.** (États-Unis) : hébergement du site (Workers + fichiers statiques) et stockage clé-valeur (Workers KV). Aucun autre service tiers : pas de CDN, pas de police externe, pas de vidéo, pas de script de réseau social, pas d'API d'IA.
 
 ## Registre

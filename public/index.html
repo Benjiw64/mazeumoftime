@@ -23,30 +23,36 @@
 
   <main id="contenu">
     <!-- Coulisses du musée : le code est LUNE-2046. Note-le dans ton carnet d'enquête. -->
-    <h1>Hall 2026 : le musée des réussites de l'Humanité</h1>
-    <p>Une IA obscure nous a projetés en 2046. Nous en sommes revenus avec des souvenirs plein la tête… qui s'effacent déjà. Avant qu'ils disparaissent, nous avons bâti ce musée : un labyrinthe de salles où chaque porte se gagne au casino, avec des jetons de curiosité.</p>
-    <p class="avis">Aucun argent réel, aucun compte, aucun cookie. Une aile se visite en 10 à 15 minutes, combat contre Pingu compris.</p>
+    <p class="surtitre">Hall d'entrée · ouvert la nuit</p>
+    <h1>Le musée des réussites de l'Humanité</h1>
+    <p class="dates" aria-label="De 2006 à 2046">2006 <span>—</span> 2046</p>
+    <p class="chapo">Une IA obscure nous a projetés en 2046. On en est revenus avec des souvenirs plein la tête, et ils s'effacent déjà. Alors on a bâti ce musée avant de tout oublier : des salles reliées par des portes, des œuvres à lire, et un pingouin qui garde la sortie.</p>
+    <p class="avis">Gratuit, sans compte, sans cookie · environ 10 à 15 minutes par aile</p>
 
-    <div class="cartes">
-      <section class="carte" aria-labelledby="aile-passe">
-        <h2 id="aile-passe">Aile Passé · 2026 → 2006</h2>
-        <p>Remonte le temps à travers de vraies innovations. Parcours facile, idéal pour commencer. Au bout : Pingu du Passé.</p>
-        <a class="bouton" href="/pages/aile.html?aile=passe">Entrer dans l'aile Passé</a>
+    <div class="billets">
+      <section class="billet" aria-labelledby="aile-passe">
+        <p class="numero">Billet n° 01 · facile</p>
+        <h2 id="aile-passe">Aile Passé</h2>
+        <p>De 2026 à 2006, salle après salle : de vraies inventions, de l'iPhone à la première image d'un trou noir. Au bout, Pingu du Passé.</p>
+        <a class="bouton" href="/pages/aile.html?aile=passe">Entrer</a>
+        <span class="talon" aria-hidden="true">2006</span>
       </section>
-      <section class="carte" aria-labelledby="aile-futur">
-        <h2 id="aile-futur">Aile Futur · 2026 → 2046</h2>
-        <p>Des œuvres imaginées d'après nos souvenirs du futur. Plus on approche de 2046, plus la réalité se dérègle. Au bout : Pingu du Futur.</p>
-        <a class="bouton" href="/pages/aile.html?aile=futur">Entrer dans l'aile Futur</a>
+      <section class="billet" aria-labelledby="aile-futur">
+        <p class="numero">Billet n° 02 · difficile</p>
+        <h2 id="aile-futur">Aile Futur</h2>
+        <p>De 2026 à 2046 : ce qu'on croit avoir vu là-bas. Plus on s'approche de 2046, plus le musée se dérègle. Au bout, Pingu du Futur.</p>
+        <a class="bouton" href="/pages/aile.html?aile=futur">Entrer</a>
+        <span class="talon" aria-hidden="true">2046</span>
       </section>
     </div>
 
     <section aria-labelledby="regles">
-      <h2 id="regles">Comment ça marche ?</h2>
-      <ol>
-        <li>Touche une salle voisine sur le plan pour t'y rendre. Le plan montre tes choix à 2 portes d'avance, avec le type et la rareté des œuvres.</li>
-        <li>Lis les œuvres pour gagner des jetons de curiosité : plus une œuvre est rare, plus elle en rapporte.</li>
-        <li>Les portes verrouillées 🔒 se gagnent au casino (probabilités toujours affichées). Les portes mystère ? cachent un bonus ou un piège. Les murs fissurés se cassent avec 2 jetons.</li>
-        <li>Affronte Pingu, le gardien des souvenirs, au bout de chaque aile.</li>
+      <h2 id="regles">Avant d'entrer</h2>
+      <ol class="regles">
+        <li>Sur le plan, touche une salle voisine pour y aller. Tu vois deux portes à l'avance, avec ce que contiennent les salles.</li>
+        <li>Lis les œuvres : chaque lecture rapporte des jetons de curiosité, et les plus rares en rapportent davantage.</li>
+        <li>Une porte verrouillée 🔒 se joue au casino, chances affichées. Une porte « ? » cache un bonus, un piège ou pire. Un mur fissuré se casse pour 2 jetons.</li>
+        <li>Pingu attend à la sortie. Tu as une revanche, pas deux.</li>
       </ol>
     </section>
 
@@ -65,7 +71,7 @@
       </ul>
     </nav>
     <p>Partager : <a data-partage="bluesky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a> · <a data-partage="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a data-partage="facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a> <button type="button" class="lien" data-partage-natif hidden>· Autre…</button></p>
-    <p>Nuit de l'Info 2026 · [NOM ÉQUIPE] · Code sous licence MIT</p>
+    <p>Nuit de l'Info 2026 · Katavicular Mogged · Code sous licence MIT</p>
   </footer>
   <script type="module" src="/js/commun.js"></script>
 </body>

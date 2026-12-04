@@ -1,79 +1,120 @@
-/* Styles du labyrinthe-musée. Aile Passé : rétro. Aile Futur : froide et glitchée. */
+/* Labyrinthe-musée. Aile Passé : guide imprimé. Aile Futur : plan d'architecte (tirage bleu). */
 
-.aile-passe h1, .aile-passe h2, .aile-passe .hud dd { font-family: var(--police-mono); letter-spacing: 0.04em; }
-.aile-futur { --lune: #9ff3ff; --accent: #d2b8ff; }
-@media (prefers-color-scheme: light) {
-  .aile-futur:not(.contraste-eleve) { --lune: #005f73; --accent: #5b2a9e; }
+.aile-futur:not(.contraste-eleve) {
+  --papier: #dfe6ee; --papier-2: #d3dce7; --surface: #e9eef4;
+  --encre: #142a5c; --encre-douce: #46597f; --filet: #a9b7cc; --vermillon: #c8461f;
+  background-image:
+    linear-gradient(rgb(20 42 92 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 42 92 / 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media (prefers-color-scheme: dark) {
+  .aile-futur:not(.contraste-eleve) {
+    --papier: #0e1726; --papier-2: #142036; --surface: #111c2f;
+    --encre: #d6e3ff; --encre-douce: #8fa3c8; --filet: #2a3a58; --vermillon: #ff8a5c;
+    background-image:
+      linear-gradient(rgb(214 227 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(214 227 255 / 0.05) 1px, transparent 1px);
+  }
 }
 
-.hud { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); }
-.hud dl { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; }
-.hud dt { font-size: 0.8rem; color: var(--texte-doux); }
-.hud dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
+/* Tableau de bord : une ligne de ticket de caisse */
+.hud { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin: 1.25rem 0 0.5rem; padding: 0.8rem 0; border-block: 1.5px solid var(--encre); }
+.hud dl { display: flex; flex-wrap: wrap; margin: 0; }
+.hud dl > div { padding: 0 1.1rem; border-left: 1px solid var(--filet); }
+.hud dl > div:first-child { padding-left: 0; border-left: 0; }
+.hud dt { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-douce); }
+.hud dd { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.hud .actions { margin-top: 0; }
+.hud .actions .bouton, .hud .actions button { padding: 0.55rem 0.8rem; font-size: 0.7rem; }
 
-.jeu-grille { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-@media (min-width: 50rem) { .jeu-grille { grid-template-columns: minmax(14rem, 1fr) 2fr; } }
+.jeu-grille { display: grid; grid-template-columns: 1fr; gap: 2rem 2.5rem; margin-top: 1.5rem; }
+@media (min-width: 52rem) { .jeu-grille { grid-template-columns: minmax(16rem, 26rem) 1fr; } }
+.zone-carte h2, .zone-salle h2 { margin-top: 0; }
 
-.carte-lab { display: grid; aspect-ratio: 1; max-width: 26rem; border: 3px solid var(--lune); background: #050a1e; }
-.carte-lab .case { display: grid; place-items: center; align-content: center; gap: 2px; border: 2px solid transparent; color: #ffd54a; font-size: 1.1rem; min-height: 3rem; }
-.case.inconnue { background: repeating-linear-gradient(45deg, #070d26 0 6px, #0b1433 6px 12px); }
-.case.portee-2 { background: #142057; }
-.case.portee-1 { background: #22348c; }
-.case.visitee { box-shadow: inset 0 0 0 2px rgb(127 220 255 / .35); }
-.case .marque { line-height: 1; }
-button.case { font: inherit; color: #ffd54a; cursor: pointer; padding: 0; border-radius: 0; min-height: 3rem; touch-action: manipulation; }
-button.case.touchable { background: #2e47b8; box-shadow: inset 0 0 0 3px var(--accent); }
-button.case.touchable:hover, button.case.touchable:focus-visible { background: #3d5ad6; outline: 3px solid var(--lune); outline-offset: -3px; }
-.case .porte-icone { font-size: .9rem; line-height: 1; }
-.case.fissure-n { border-top: 2px dashed #ff8a8a; }
-.case.fissure-e { border-right: 2px dashed #ff8a8a; }
-.case.fissure-s { border-bottom: 2px dashed #ff8a8a; }
-.case.fissure-o { border-left: 2px dashed #ff8a8a; }
+/* ───── Le plan ───── */
+.carte-lab { display: grid; aspect-ratio: 1; max-width: 26rem; border: 3px solid var(--encre); background: var(--papier-2); }
+.carte-lab .case {
+  position: relative; display: grid; place-items: center; align-content: center; gap: 3px;
+  border: 2px solid transparent; color: var(--encre); font-size: 1.05rem; min-height: 3rem;
+}
+.case.inconnue { background: repeating-linear-gradient(-45deg, var(--filet) 0 1px, transparent 1px 10px); }
+.case.portee-2 { background: var(--surface); }
+.case.portee-1 { background: var(--surface); }
+.case.visitee::after { content: ""; position: absolute; left: 4px; bottom: 4px; width: 5px; height: 5px; background: var(--encre-douce); }
+.case .marque { line-height: 1; font-size: 1.2rem; }
+button.case { font: inherit; letter-spacing: 0; text-transform: none; padding: 0; min-height: 3rem; touch-action: manipulation; background: var(--surface); color: var(--encre); }
+button.case.touchable { background: var(--papier); box-shadow: inset 0 0 0 2px var(--vermillon); cursor: pointer; }
+button.case.touchable:hover, button.case.touchable:focus-visible { background: var(--vermillon); color: #fff; box-shadow: none; outline: none; }
+button.case.touchable:hover .badge, button.case.touchable:focus-visible .badge { outline: 1px solid #fff; }
+.case.actuelle { background: var(--encre); color: var(--papier); }
+.case.actuelle .marque { color: var(--vermillon); }
+.case .porte-icone { font-size: 0.85rem; line-height: 1; font-family: var(--machine); font-weight: 700; }
+.case.mur-n { border-top-color: var(--encre); }
+.case.mur-e { border-right-color: var(--encre); }
+.case.mur-s { border-bottom-color: var(--encre); }
+.case.mur-o { border-left-color: var(--encre); }
+.case.fissure-n { border-top: 2px dashed var(--vermillon); }
+.case.fissure-e { border-right: 2px dashed var(--vermillon); }
+.case.fissure-s { border-bottom: 2px dashed var(--vermillon); }
+.case.fissure-o { border-left: 2px dashed var(--vermillon); }
 .case .ombre svg { width: 12px; height: 16px; }
+
+/* Raretés : tampons d'inventaire */
 .badges { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; }
-.badge { display: inline-grid; place-items: center; min-width: 1.3em; padding: 0 .25em; border-radius: 6px; font-size: .8rem; font-weight: 700; line-height: 1.4; }
-.badge.lue { opacity: .45; }
-.rarete-commune.badge { background: #c3c9e8; color: #0b1230; }
-.rarete-rare.badge { background: #4da3ff; color: #04122b; }
-.rarete-epique.badge { background: #b57bff; color: #1a0633; }
-.rarete-legendaire.badge { background: #ffb300; color: #2a1a00; }
-.etiquette { font-weight: 700; margin: 0 0 .4rem; }
-.etiquette.rarete-rare { color: #4da3ff; }
-.etiquette.rarete-epique { color: #b57bff; }
-.etiquette.rarete-legendaire { color: #ffb300; }
-.choix { padding-left: 1.2rem; font-size: .9rem; }
-.choix li { margin-bottom: .3rem; }
-.case.actuelle { background: #7fdcff; color: #0b1230; }
-.case.mur-n { border-top-color: #ffd54a; }
-.case.mur-e { border-right-color: #ffd54a; }
-.case.mur-s { border-bottom-color: #ffd54a; }
-.case.mur-o { border-left-color: #ffd54a; }
+.badge { display: inline-grid; place-items: center; min-width: 1.35em; height: 1.35em; padding: 0 0.2em; font-size: 0.72rem; font-weight: 700; line-height: 1; border: 1px solid currentColor; }
+.badge.lue { opacity: 0.4; }
+.rarete-commune.badge { color: var(--encre); background: var(--papier); }
+.rarete-rare.badge { color: #fff; background: #2b5aa8; border-color: #2b5aa8; }
+.rarete-epique.badge { color: #fff; background: #7a3f9a; border-color: #7a3f9a; }
+.rarete-legendaire.badge { color: #2a1d00; background: #d9a426; border: 3px double #2a1d00; }
+.etiquette { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.4rem; color: var(--encre-douce); }
+.etiquette.rarete-rare { color: #2b5aa8; }
+.etiquette.rarete-epique { color: #7a3f9a; }
+.etiquette.rarete-legendaire { color: #9a6c00; }
+@media (prefers-color-scheme: dark) {
+  .etiquette.rarete-rare { color: #8fb4ff; }
+  .etiquette.rarete-epique { color: #d3a6ef; }
+  .etiquette.rarete-legendaire { color: #f0c55a; }
+}
+.legende { line-height: 2; }
+.choix { list-style: none; padding: 0; margin: 0; font-size: 0.92rem; }
+.choix li { padding: 0.45rem 0; border-bottom: 1px solid var(--filet); }
 
-.oeuvre h3 { margin: 0.5rem 0 0.25rem; font-size: 1rem; }
+/* ───── La salle : cartels d'œuvres ───── */
+#oeuvres.cartes { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.oeuvre.carte { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 0.9rem 1rem; }
+.oeuvre h3 { margin: 0.6rem 0 0.2rem; font-size: 1.15rem; font-style: italic; font-weight: 500; }
 .oeuvre p { margin: 0 0 0.5rem; }
-.visuel { display: block; width: 100%; border-radius: 8px; }
+.oeuvre button { margin-top: auto; align-self: flex-start; }
+.visuel { display: block; width: 100%; }
 .visuel.grand { max-height: 11rem; }
+.infos-salle { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--filet); margin-bottom: 0.25rem; }
+.infos-salle p { margin: 0; }
+#recommandation { margin-top: 1.25rem; padding-left: 0.9rem; border-left: 3px solid var(--vermillon); }
 
-.porte-n { grid-area: n; }
-.porte-e { grid-area: e; }
-.porte-s { grid-area: s; }
-.porte-o { grid-area: o; }
-
-.journal { list-style: none; margin: 0; padding: 0; }
-.journal li { padding: 0.3rem 0; border-bottom: 1px dashed var(--bordure); }
+/* Journal du Conservateur : feuille dactylographiée */
+.journal { list-style: none; margin: 0; padding: 0; font-family: var(--machine); font-size: 0.85rem; max-width: 60rem; }
+.journal li { padding: 0.45rem 0 0.45rem 1.4rem; border-bottom: 1px dotted var(--filet); position: relative; }
+.journal li::before { content: "—"; position: absolute; left: 0; color: var(--encre-douce); }
+.journal li:first-child { font-weight: 700; }
 .journal li.succes { color: var(--succes); }
 .journal li.echec { color: var(--danger); }
-.journal li.effet { color: var(--accent); }
+.journal li.effet, .journal li.alerte { color: var(--vermillon); }
 
 /* Mode enquête (défi CESI) */
-.mode-enquete .inspectable { cursor: zoom-in; outline: 1px dotted var(--accent); outline-offset: 2px; }
-.mode-enquete .inspectable:hover, .mode-enquete .inspectable:focus-visible { outline: 3px solid var(--lune); }
-.jury [data-anomalie] { outline: 3px dashed #ff4fd8 !important; outline-offset: 2px; }
-.infos-salle { grid-column: 1 / -1; }
-.infos-salle p { margin: 0 0 0.25rem; }
+.mode-enquete .inspectable { cursor: zoom-in; outline: 1px dashed var(--encre-douce); outline-offset: 2px; }
+.mode-enquete .inspectable:hover, .mode-enquete .inspectable:focus-visible { outline: 2px solid var(--vermillon); }
+.jury [data-anomalie] { outline: 3px dashed #ff2fbf !important; outline-offset: 2px; }
 .ombre-pingu { width: 1rem; height: 1.4rem; margin-left: 0.3rem; vertical-align: middle; opacity: 0.55; }
 
-#casino-jeux label { font-weight: normal; }
-.resultat { min-height: 3em; font-size: 1.1rem; font-weight: 700; color: var(--lune); }
-.score-final { font-size: 2.5rem; font-weight: 800; color: var(--lune); }
-fieldset { border: 1px solid var(--bordure); border-radius: 8px; }
+/* Casino */
+#casino-jeux { display: grid; gap: 0.4rem; }
+#casino-jeux label { margin: 0; }
+fieldset { border: 1px solid var(--encre); padding: 0.8rem 1rem; margin: 1rem 0; }
+legend { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 0.4rem; }
+.resultat { min-height: 3em; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--encre); }
+
+/* Fin de partie */
+#fin { margin-top: 2rem; border-width: 1.5px; }
+.score-final { font-family: var(--serif); font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 600; line-height: 1; color: var(--vermillon); font-variant-numeric: lining-nums; }
