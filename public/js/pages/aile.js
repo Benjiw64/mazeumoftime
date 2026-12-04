@@ -46,6 +46,7 @@ const etat = {
   precedente: null,
   forces: { degats: 0, vies: 0, vitesse: 0 },
   points: 0,
+  casinoJoue: false,
   portes: 0,
   clics: 0,
   deplacements: 0,
@@ -201,6 +202,7 @@ function decrireSalle(s) {
   const oeuvres = s.oeuvres.length
     ? s.oeuvres.map((o) => `${typeDe(o).icone} « ${o.titre} » (${etiquette(o)}${etat.lues.has(o.id) ? ', déjà consultée' : ''})`).join(' ; ')
     : 'salle vide';
+  if (s.i === lab.casino) return `salle ${s.periode}, CASINO (roulette des forces${etat.casinoJoue ? ', déjà jouée' : ''})`;
   return `salle ${s.periode}${s.i === lab.sortie ? ', sortie ★' : ''} : ${oeuvres}`;
 }
 
@@ -238,6 +240,10 @@ function dessinerCarte() {
     // Chronologie visible : chaque salle affiche sa période (ex. « 2018–20 »)
     const [debutP, finP] = c.periode.split('-');
     d.append(el('span', { class: 'periode-case' }, `${debutP}–${finP.slice(-2)}`));
+    if (c.i === lab.casino) {
+      d.classList.add('casino');
+      d.append(el('span', { class: 'casino-case' }, etat.casinoJoue ? 'Casino fermé' : 'Casino'));
+    }
     const marque = c.i === etat.position ? '●' : c.i === lab.sortie ? '★' : '';
     if (marque) d.append(el('span', { class: 'marque' }, marque));
     if (dir && passage(ici.portes[dir]).icone) d.append(el('span', { class: 'porte-icone' }, passage(ici.portes[dir]).icone));
@@ -328,6 +334,18 @@ function dessinerSalle() {
     inspectable(el('p', { class: 'avis' }, plaque), absente ? 'C1' : null),
   );
   zone.append(infos);
+  if (c.i === lab.casino) {
+    const salleCasino = el('article', { class: 'carte salle-casino' });
+    salleCasino.append(el('h3', {}, 'Le casino du musée'), el('p', {}, etat.casinoJoue
+      ? 'La roulette ne tourne qu’une fois par partie. Le croupier range ses jetons.'
+      : 'Un tour de roulette : mise jusqu’à 5 points de forces, doublés ou perdus.'));
+    if (!etat.casinoJoue) {
+      const b = el('button', { type: 'button' }, 'Jouer à la roulette');
+      b.addEventListener('click', ouvrirRoulette);
+      salleCasino.append(b);
+    }
+    zone.append(salleCasino);
+  }
 
   if (!c.oeuvres.length) zone.append(el('p', { class: 'avis' }, 'Cette salle est vide… ou ses souvenirs se sont effacés.'));
   for (const o of c.oeuvres) {
@@ -495,7 +513,92 @@ function aller(dir) {
     }
   }
   traverser(dir);
+  // Entrer dans la salle Casino propose la roulette (une seule fois par partie)
+  if (etat.position === lab.casino && !etat.casinoJoue && !etat.fini) ouvrirRoulette();
 }
+
+// ───────── Salle Casino : la roulette des forces (défi CGI) ─────────
+// On mise des niveaux de forces déjà acquis (5 points au plus, répartis comme on veut) :
+// un seul tour, tout ce qui est misé est doublé ou perdu. Chances affichées, ajustées par l'IA.
+const MISE_MAX = 5;
+const champsMise = () => [...document.querySelectorAll('#dialogue-roulette [data-mise]')];
+const chancesRoulette = () => Math.min(0.7, Math.max(0.3, 0.5 + conservateur.ajustement));
+
+function lireMises() {
+  const mises = {};
+  for (const champ of champsMise()) {
+    const f = champ.dataset.mise;
+    mises[f] = Math.max(0, Math.min(etat.forces[f], Number.parseInt(champ.value, 10) || 0));
+  }
+  return mises;
+}
+
+// On ne peut jamais miser toutes ses forces : au plus 5 points, et il en reste toujours au moins 1.
+const miseLimite = () => Math.min(MISE_MAX, Object.values(etat.forces).reduce((s, v) => s + v, 0) - 1);
+
+function majRoulette() {
+  const mises = lireMises();
+  const total = Object.values(mises).reduce((s, v) => s + v, 0);
+  const limite = miseLimite();
+  const trop = total > limite;
+  $('#roulette-total').textContent = limite < 1
+    ? 'Il te faut au moins 2 points de forces pour jouer (tu dois toujours en garder un).'
+    : `Mise : ${total} / ${limite} point(s) maximum${trop ? ' : c’est trop, retire des points (tu ne peux pas tout miser).' : ''}`;
+  $('#roulette-lancer').disabled = total < 1 || trop;
+}
+
+function ouvrirRoulette() {
+  if (etat.casinoJoue || dialogueOuvert()) return;
+  const disponibles = Object.values(etat.forces).reduce((s, v) => s + v, 0);
+  for (const champ of champsMise()) {
+    const f = champ.dataset.mise;
+    champ.value = 0;
+    champ.max = Math.min(MISE_MAX, etat.forces[f]);
+    champ.disabled = etat.forces[f] === 0;
+    $(`#dialogue-roulette [data-dispo="${f}"]`).textContent = `(tu as ${etat.forces[f]})`;
+  }
+  $('#roulette-chances').textContent = `Chances de gagner : ${Math.round(chancesRoulette() * 100)} % (50 %, ajusté par le Conservateur selon tes paris précédents).`;
+  $('#roulette-resultat').textContent = disponibles ? '' : 'Tu n’as encore aucune force à miser : répartis d’abord tes améliorations, ou reviens plus tard.';
+  $('#roulette-lancer').hidden = false;
+  $('#roulette-fermer').textContent = 'Ne pas jouer';
+  majRoulette();
+  $('#dialogue-roulette').showModal();
+}
+
+$('#dialogue-roulette').addEventListener('input', majRoulette);
+$('#roulette-fermer').addEventListener('click', () => $('#dialogue-roulette').close());
+$('#roulette-lancer').addEventListener('click', async () => {
+  const mises = lireMises();
+  const total = Object.values(mises).reduce((s, v) => s + v, 0);
+  if (total < 1 || total > miseLimite() || etat.casinoJoue) return;
+  etat.casinoJoue = true;
+  $('#roulette-lancer').hidden = true;
+  champsMise().forEach((c) => { c.disabled = true; });
+  const gagne = Math.random() < chancesRoulette();
+  if (!animationsReduites()) await suspense('roulette', $('#roulette-resultat'));
+  const avis = conservateur.noterPari(gagne);
+  const detail = [];
+  let perdusAuPlafond = 0;
+  for (const [f, m] of Object.entries(mises)) {
+    if (!m) continue;
+    if (gagne) {
+      const avant = etat.forces[f];
+      etat.forces[f] = Math.min(FORCE_MAX, avant + m);
+      perdusAuPlafond += avant + m - etat.forces[f];
+    } else etat.forces[f] -= m;
+    detail.push(`${NOMS_FORCES[f]} ${gagne ? '+' : '−'}${m}`);
+  }
+  jouerSon(gagne ? 'jackpot' : 'echec');
+  const texte = gagne
+    ? `Rouge ! Ta mise est doublée : ${detail.join(', ')}.${perdusAuPlafond ? ` (${perdusAuPlafond} point(s) au-delà du maximum de ${FORCE_MAX} sont perdus.)` : ''}`
+    : `Noir… Tout ce qui était misé est perdu : ${detail.join(', ')}.`;
+  $('#roulette-resultat').textContent = texte;
+  $('#roulette-fermer').textContent = 'Continuer';
+  dire(`Casino : ${texte}`, gagne ? 'succes' : 'echec');
+  if (avis) dire(avis, 'effet');
+  majAmeliorations();
+  rafraichir();
+});
 
 // ───────── Casino : quitte ou double sur les améliorations d'une œuvre (défi CGI) ─────────
 function proba(jeu) {
@@ -525,8 +628,7 @@ function ouvrirCasino(mise) {
   $('#dialogue-casino').showModal();
 }
 
-function suspense(jeu) {
-  const zone = $('#casino-resultat');
+function suspense(jeu, zone = $('#casino-resultat')) {
   const images = {
     piece: ['Pile…', 'Face…'],
     cartes: ['🂠 contre 🂠', 'Le Conservateur bluffe…'],
@@ -742,6 +844,28 @@ $('#bouton-son').addEventListener('click', (e) => {
   const muet = basculerMuet();
   e.currentTarget.setAttribute('aria-pressed', String(muet));
   e.currentTarget.textContent = muet ? 'Remettre le son' : 'Couper le son';
+});
+
+// Mode plein écran : tout l'essentiel tient dans l'écran (plan, salle, forces, journal).
+// Si le navigateur refuse le vrai plein écran (certains mobiles), la mise en page compacte s'applique quand même.
+const boutonPleinEcran = $('#bouton-plein-ecran');
+function appliquerPleinEcran(actif) {
+  document.body.classList.toggle('plein-ecran', actif);
+  boutonPleinEcran.setAttribute('aria-pressed', String(actif));
+  boutonPleinEcran.textContent = actif ? 'Quitter le plein écran' : 'Plein écran';
+}
+boutonPleinEcran.addEventListener('click', async () => {
+  const actif = !document.body.classList.contains('plein-ecran');
+  if (actif) {
+    try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch { /* mise en page compacte seule */ }
+  } else if (document.fullscreenElement) {
+    await document.exitFullscreen().catch(() => {});
+  }
+  appliquerPleinEcran(actif);
+  window.scrollTo(0, 0);
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && document.body.classList.contains('plein-ecran')) appliquerPleinEcran(false);
 });
 
 minuteur = setInterval(majHUD, 1000);

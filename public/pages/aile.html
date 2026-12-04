@@ -40,6 +40,7 @@
         <button type="button" id="bouton-indice" class="secondaire">Indice (+10 s)</button>
         <a class="bouton secondaire" href="/pages/carnet.html">Carnet d'enquête</a>
         <button type="button" id="bouton-son" class="secondaire" aria-pressed="false">Couper le son</button>
+        <button type="button" id="bouton-plein-ecran" class="secondaire" aria-pressed="false">Plein écran</button>
       </div>
     </section>
     <section id="ameliorations" class="ameliorations" aria-labelledby="titre-ameliorations" hidden>
@@ -93,6 +94,28 @@
   <dialog id="dialogue-oeuvre" aria-labelledby="oeuvre-titre">
     <div id="oeuvre-corps"></div>
     <div class="actions"><button type="button" class="secondaire" data-fermer>Fermer</button></div>
+  </dialog>
+
+  <dialog id="dialogue-roulette" aria-labelledby="roulette-titre">
+    <h2 id="roulette-titre">Casino : la roulette des forces</h2>
+    <p>Mise une partie de tes forces sur un seul tour de roulette : tout ce qui est misé est <strong>doublé</strong> ou <strong>perdu</strong>. Choisis quelles forces miser : 5 points au maximum en tout, et tu dois toujours en garder au moins un. Un seul tour par partie.</p>
+    <fieldset>
+      <legend>Ta mise</legend>
+      <label for="mise-degats">⚔ Dégâts <span data-dispo="degats"></span></label>
+      <input type="number" id="mise-degats" data-mise="degats" min="0" max="5" value="0" inputmode="numeric">
+      <label for="mise-vies">♥ Vie <span data-dispo="vies"></span></label>
+      <input type="number" id="mise-vies" data-mise="vies" min="0" max="5" value="0" inputmode="numeric">
+      <label for="mise-vitesse">≫ Vitesse <span data-dispo="vitesse"></span></label>
+      <input type="number" id="mise-vitesse" data-mise="vitesse" min="0" max="5" value="0" inputmode="numeric">
+    </fieldset>
+    <p id="roulette-total" class="avis"></p>
+    <p id="roulette-chances" class="avis"></p>
+    <p id="roulette-resultat" class="resultat" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" id="roulette-lancer">Lancer la roulette</button>
+      <button type="button" id="roulette-fermer" class="secondaire">Ne pas jouer</button>
+    </div>
+    <p class="avis">Aucun argent réel : on ne mise que des forces du jeu.</p>
   </dialog>
 
   <dialog id="dialogue-casino" aria-labelledby="casino-titre">

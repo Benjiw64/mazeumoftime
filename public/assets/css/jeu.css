@@ -110,6 +110,43 @@ button.case.touchable:hover .badge, button.case.touchable:focus-visible .badge {
 .jury [data-anomalie] { outline: 3px dashed #ff2fbf !important; outline-offset: 2px; }
 .ombre-pingu { width: 1rem; height: 1.4rem; margin-left: 0.3rem; vertical-align: middle; opacity: 0.55; }
 
+/* Salle Casino */
+.case.casino:not(.inconnue) { box-shadow: inset 0 0 0 3px var(--vermillon); }
+.case .casino-case { font-family: var(--machine); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vermillon); }
+.case.actuelle .casino-case, button.case.touchable:hover .casino-case { color: inherit; }
+.salle-casino { border-color: var(--vermillon); }
+#dialogue-roulette input[type="number"] { max-width: 6rem; }
+
+/* ───── Mode plein écran : tout tient dans l'écran ───── */
+.plein-ecran .entete, .plein-ecran .pied, .plein-ecran .lien-evitement,
+.plein-ecran main > h1, .plein-ecran main > p.avis,
+.plein-ecran .zone-carte > h2, .plein-ecran #carte-texte, .plein-ecran .legende,
+.plein-ecran .zone-carte > h3, .plein-ecran #choix, .plein-ecran #titre-journal { display: none; }
+.plein-ecran main {
+  width: 100%; max-width: none; height: 100vh; height: 100dvh; margin: 0; padding: 0.6rem 1rem;
+  display: grid; gap: 0.6rem 1.5rem; overflow: hidden;
+  grid-template-columns: min(62vw, calc(100dvh - 9.5rem)) minmax(16rem, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "hud hud" "carte amelio" "carte salle" "carte journal";
+}
+.plein-ecran .jeu-grille { display: contents; }
+.plein-ecran .hud { grid-area: hud; margin: 0; padding: 0.4rem 0; }
+.plein-ecran .hud dd { font-size: 1.15rem; }
+.plein-ecran .ameliorations { grid-area: amelio; margin: 0; padding: 0.5rem 0.8rem; }
+.plein-ecran .ameliorations .avis { display: none; }
+.plein-ecran .zone-carte { grid-area: carte; min-height: 0; contain: size; }
+.plein-ecran .carte-lab { height: 100%; width: auto; max-width: 100%; max-height: 100%; }
+.plein-ecran .zone-salle { grid-area: salle; min-height: 0; overflow: auto; padding-right: 0.25rem; }
+.plein-ecran .zone-salle h2 { font-size: 1.3rem; }
+.plein-ecran main > section:has(#journal) { grid-area: journal; min-height: 0; }
+.plein-ecran .journal { max-height: 6.5rem; overflow: hidden; font-size: 0.78rem; }
+.plein-ecran #fin { position: fixed; inset: 0; margin: auto; width: min(92vw, 40rem); height: fit-content; max-height: 92vh; overflow: auto; z-index: 40; }
+@media (max-width: 50rem) {
+  .plein-ecran main { grid-template-columns: 1fr; grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "hud" "carte" "amelio" "salle" "journal"; overflow: auto; height: auto; min-height: 100dvh; }
+  .plein-ecran .zone-carte { contain: none; }
+  .plein-ecran .carte-lab { width: 100%; height: auto; max-width: none; }
+}
+
 /* Améliorations à répartir */
 .ameliorations { margin: 0.75rem 0 0.25rem; padding: 0.9rem 1.1rem; border: 1.5px solid var(--vermillon); background: var(--surface); }
 .ameliorations h2 { margin: 0; font-size: 1.15rem; }

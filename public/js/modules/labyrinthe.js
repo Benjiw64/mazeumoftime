@@ -162,11 +162,19 @@ export function genererLabyrinthe({ largeur, hauteur, periodes, oeuvres, rnd, fu
   //    la sortie jamais (c'est la salle du combat). Aucune œuvre n'est perdue.
   //    Si une période n'a pas de salle utilisable (souvent la dernière, réduite à la sortie),
   //    ses œuvres vont dans la période voisine la plus proche.
-  const utilisables = (r) => cellules.filter((c) => rang(c.i) === r && c.i !== lab.sortie && c.i !== 0);
+  // 5 bis. Une salle Casino, à mi-parcours (période du milieu), ni l'entrée ni la sortie, sans œuvre.
+  const milieu = Math.floor(periodes.length / 2);
+  const candidatsCasino = cellules
+    .filter((c) => c.i !== 0 && c.i !== lab.sortie)
+    .sort((a, b) => Math.abs(rang(a.i) - milieu) - Math.abs(rang(b.i) - milieu));
+  const proches = candidatsCasino.filter((c) => rang(c.i) === rang(candidatsCasino[0].i));
+  lab.casino = rnd.choix(proches).i;
+
+  const utilisables = (r) => cellules.filter((c) => rang(c.i) === r && c.i !== lab.sortie && c.i !== 0 && c.i !== lab.casino);
   periodes.forEach((p, r) => {
     let cases = utilisables(r);
     for (let ecart = 1; !cases.length && ecart < periodes.length; ecart++) cases = [...utilisables(r - ecart), ...utilisables(r + ecart)];
-    if (!cases.length) cases = cellules.filter((c) => c.i !== lab.sortie);
+    if (!cases.length) cases = cellules.filter((c) => c.i !== lab.sortie && c.i !== lab.casino);
     cases = rnd.melanger(cases);
     for (const o of rnd.melanger(oeuvres.filter((x) => x.salle === p))) {
       if (!cases.length) break;

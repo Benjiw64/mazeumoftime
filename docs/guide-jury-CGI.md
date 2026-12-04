@@ -20,6 +20,12 @@ Dans notre musée-labyrinthe, lire une œuvre rend le visiteur plus fort pour le
 - **Pitié progressive** : +10 points de chance après chaque échec d'affilée, et victoire garantie au bout de 2 échecs (aile Passé) ou 3 (aile Futur).
 - **Un choix qui compte vraiment** : sans améliorations, on arrive devant Pingu avec 2 vies, 1 dégât par tir et une marche lente. Le pari n'est donc pas décoratif : il change le combat final.
 
+## La salle Casino : la roulette des forces
+Chaque labyrinthe a une salle **Casino**, placée à mi-parcours et signalée sur le plan.
+- En y entrant, le visiteur peut miser des **forces déjà acquises** sur un seul tour de roulette. Il choisit lesquelles et combien (par exemple 1 de dégâts, 2 de vitesse et 1 de vie), avec deux limites : **5 points au maximum**, et il doit toujours **en garder au moins un**.
+- Tout ce qui est misé est **doublé ou perdu**. Les chances (50 %, ajustées par l'IA entre 30 et 70 %) sont affichées avant de lancer.
+- **Un seul tour par partie** ; ensuite la salle affiche « Casino fermé ».
+
 ## L'IA « Conservateur », utile et non décorative
 Elle fonctionne entièrement dans le navigateur, sans service externe et sans envoyer aucune donnée.
 1. **Difficulté adaptative** : à partir de 3 paris, si le joueur en réussit moins de 40 %, elle augmente ses chances de 4 points à chaque pari (jusqu'à +20 % dans l'aile Passé, +15 % dans l'aile Futur). S'il en réussit plus de 75 %, elle les réduit de 3 points (jusqu'à −15 %). Elle l'annonce dans le journal, et l'ajustement fait partie de la probabilité affichée.

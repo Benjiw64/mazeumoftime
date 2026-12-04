@@ -16,6 +16,12 @@ Aucune porte n'est verrouillée : on peut courir droit à la sortie. Mais chaque
 - Les cases sont de vrais boutons, donc aussi utilisables avec Tab + Entrée pour l'accessibilité.
 - Le plan ne montre que les salles atteignables en 1 ou 2 portes. Chaque case visible affiche sa période, ainsi que le type et la rareté de son œuvre. Les autres salles restent hachurées.
 
+## Plein écran
+Le bouton **« Plein écran »** du tableau de bord passe le jeu en plein écran, avec une mise en page compacte où tout tient dans l'écran : tableau de bord en haut, plan à gauche à la hauteur de l'écran, salle, améliorations et journal à droite. Si le navigateur refuse le vrai plein écran (certains téléphones), la mise en page compacte s'applique quand même.
+
+## Salle Casino
+Une salle du labyrinthe, à mi-parcours, est un casino : un seul tour de roulette pour miser jusqu'à 5 points de forces, doublés ou perdus (voir `guide-jury-CGI.md`).
+
 ## Rejouer exactement le même labyrinthe
 Ajouter `&graine=123456` à l'adresse (la graine est affichée dans le tableau de bord).
 
