@@ -1,6 +1,6 @@
 # Musée des réussites de l'Humanité · 2006 → 2046
 
-Projet de la Nuit de l'Info 2026 par Katavicular Mogged. Un labyrinthe-musée des innovations de 2006 à 2046 : chaque porte se gagne au casino avec des jetons de curiosité, des anomalies se cachent dans les salles, et Pingu attend au bout de chaque aile.
+Projet de la Nuit de l'Info 2026 par Katavicular Mogged. Un labyrinthe-musée des innovations de 2006 à 2046 : on y lit les œuvres pour gagner des améliorations (dégâts, vie, vitesse), qu'on peut jouer au casino en quitte ou double ; des anomalies se cachent dans les salles, et Pingu attend au bout de chaque aile.
 
 Site en ligne : https://mazeumoftime.musee-2046.workers.dev · Licence : MIT (code) · Ressources : toutes créées par l'équipe (voir `CREDITS.md`)
 
@@ -33,7 +33,7 @@ docs/            Registre des traitements, dossier de conformité, guides jury
 
 Tout est dans `public/assets/data/oeuvres.json`. Chaque œuvre a :
 - `type` : `sante`, `espace`, `science`, `numerique`, `communication`, `climat`, `energie`, `societe` ou `a-definir` (liste et icônes dans `js/modules/catalogue.js`) ;
-- `rarete` : `commune`, `rare`, `epique` ou `legendaire` (+0 à +3 jetons à la lecture) ;
+- `rarete` : `commune`, `rare`, `epique` ou `legendaire` (+0, +1, +1 ou +2 améliorations à la lecture) ;
 - `salle` : une des périodes listées en haut du fichier ; `interaction` : lecture chronométrée ou quiz.
 
 Les 12 œuvres de l'aile Futur sont des **fiches provisoires** (`"provisoire": true`) en attendant les textes de l'équipe : remplacer titre, auteur, description, anecdote, type et rareté, puis retirer `provisoire`. Garder des faits exacts pour l'aile Passé ; en cas de doute, mettre `"verifie": false` (le site affiche alors « [À VÉRIFIER] »).

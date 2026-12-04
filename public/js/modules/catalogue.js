@@ -1,5 +1,5 @@
 // Types et raretés des œuvres (champ "type" et "rarete" de oeuvres.json).
-// La rareté ajoute des jetons à la lecture : plus une œuvre est rare, plus elle vaut le détour.
+// La rareté ajoute des améliorations à la lecture : plus une œuvre est rare, plus elle vaut le détour.
 export const TYPES = {
   sante: { nom: 'Santé', icone: '✚' },
   espace: { nom: 'Espace', icone: '☄' },
@@ -15,8 +15,8 @@ export const TYPES = {
 export const RARETES = {
   commune: { nom: 'commune', bonus: 0 },
   rare: { nom: 'rare', bonus: 1 },
-  epique: { nom: 'épique', bonus: 2 },
-  legendaire: { nom: 'légendaire', bonus: 3 },
+  epique: { nom: 'épique', bonus: 1 },
+  legendaire: { nom: 'légendaire', bonus: 2 },
 };
 
 export const typeDe = (o) => TYPES[o.type] ?? TYPES['a-definir'];

@@ -1,30 +1,32 @@
 # « All in sur l'expérience utilisateur » · guide pour le jury CGI
 
+Site : https://mazeumoftime.musee-2046.workers.dev · Dépôt : https://github.com/Benjiw64/mazeumoftime
+
 ## En une phrase
-Dans notre musée-labyrinthe, chaque porte se gagne au casino, avec des **jetons de curiosité** que l'on gagne en lisant les œuvres. Le casino n'est pas un jeu d'argent : c'est le moteur qui pousse à apprendre. Aucun argent réel, rien à acheter.
+Dans notre musée-labyrinthe, lire une œuvre rend le visiteur plus fort pour le combat final. Le casino lui propose de **jouer ces améliorations en quitte ou double** : un vrai choix entre sécurité et risque, sans argent réel et sans rien à acheter.
 
 ## Le casino détourné
-- **Mise** : des jetons de curiosité. On en gagne en *lisant* les œuvres : temps de lecture minimum ou mini-quiz, une seule fois par œuvre. La **rareté** de l'œuvre rapporte des jetons en plus : rare +1, épique +2, légendaire +3. Pour jouer, il faut donc s'instruire.
-- **Trois jeux au choix**, avec les probabilités **toujours affichées avant de miser** :
+- **On mise des connaissances, pas de l'argent.** Lire une œuvre (temps de lecture minimum ou mini-quiz, une seule fois par œuvre) rapporte des **améliorations** pour le combat contre Pingu : dégâts, vie, vitesse. La rareté de l'œuvre en ajoute : +1 pour une rare ou une épique, +2 pour une légendaire. Pour avoir de quoi jouer, il faut donc s'instruire.
+- **Après chaque lecture**, le visiteur choisit : « Garder » ses améliorations, ou « Quitte ou double au casino ». Le casino est facultatif ; il ne bloque jamais la progression.
+- **Trois jeux**, avec les probabilités **toujours affichées avant de jouer** (valeurs de l'aile Passé, sans ajustement de l'IA) :
 
-  | Jeu | Chance de réussite | Gain sur la mise | Particularité |
-  |---|---|---|---|
-  | Pile ou face | +10 % | ×1 | Le plus sûr |
-  | Cartes | inchangée | ×1,5 | Équilibré |
-  | Roulette | −15 % | ×2 | Le plus risqué |
+  | Jeu | Chance de réussite | Si l'on gagne |
+  |---|---|---|
+  | Pile ou face pondéré | 65 % | mise + 50 % (arrondi au-dessus) |
+  | Carte haute contre le Conservateur | 55 % | mise doublée |
+  | Roulette des époques | 35 % | mise triplée |
 
-- **Seules les portes verrouillées 🔒 passent par le casino.** Les autres sont ouvertes : le joueur choisit quand prendre un risque. Gagner ouvre la porte pour de bon ; perdre coûte la mise, et on reste dans la salle. Il n'y a ni jackpot ni conséquence surprise.
-- **Pitié progressive** : +10 % de chance après chaque échec, et réussite garantie au bout de 2 échecs (aile Passé) ou 3 échecs (aile Futur). Un visiteur ne reste jamais bloqué.
-- **Une carte qui aide à décider** : le plan montre les salles atteignables en 1 ou 2 portes, avec le type et la rareté de leurs œuvres. Le joueur choisit sa porte, et donc son pari, en connaissance de cause.
+  Perdre fait disparaître la mise, et rien d'autre ne change.
+- **Pitié progressive** : +10 points de chance après chaque échec d'affilée, et victoire garantie au bout de 2 échecs (aile Passé) ou 3 (aile Futur).
+- **Un choix qui compte vraiment** : sans améliorations, on arrive devant Pingu avec 2 vies, 1 dégât par tir et une marche lente. Le pari n'est donc pas décoratif : il change le combat final.
 
 ## L'IA « Conservateur », utile et non décorative
 Elle fonctionne entièrement dans le navigateur, sans service externe et sans envoyer aucune donnée.
-1. **Difficulté adaptative** : elle observe le taux de réussite au casino. À partir de 3 paris, si le joueur réussit moins de 40 % de ses paris, elle augmente ses chances de 4 points à chaque pari (jusqu'à +20 % dans l'aile Passé, +15 % dans l'aile Futur). S'il en réussit plus de 75 %, elle les réduit de 3 points (jusqu'à −15 %). Elle annonce ce changement dans le journal, et l'ajustement est inclus dans la probabilité affichée.
-2. **Recommandations** : elle apprend les thèmes préférés du joueur à partir des œuvres lues (une lecture de plus de 15 s compte double). Elle recommande ensuite l'œuvre non lue qui correspond le mieux à ces thèmes, en donnant sa salle et la raison du choix. C'est un guide de musée personnalisé.
-3. **Prêt de jetons** : si le joueur n'a plus de quoi miser, elle lui prête un jeton plutôt que de le laisser bloqué.
-4. **Commentaires** : elle réagit aux événements de la partie (début, série d'échecs ou de réussites, prêt de jeton, fin).
+1. **Difficulté adaptative** : à partir de 3 paris, si le joueur en réussit moins de 40 %, elle augmente ses chances de 4 points à chaque pari (jusqu'à +20 % dans l'aile Passé, +15 % dans l'aile Futur). S'il en réussit plus de 75 %, elle les réduit de 3 points (jusqu'à −15 %). Elle l'annonce dans le journal, et l'ajustement fait partie de la probabilité affichée.
+2. **Recommandations** : elle apprend les thèmes préférés du joueur à partir des œuvres lues (une lecture de plus de 15 s compte double). Elle recommande l'œuvre non lue qui y correspond le mieux, en donnant sa salle et la raison du choix : un guide de musée personnalisé.
+3. **Commentaires** : elle réagit aux événements de la partie (début, série d'échecs ou de réussites, fin).
 
 Fichiers : `public/js/modules/casino.js`, `public/js/modules/ia-conservateur.js`, `public/js/modules/catalogue.js`, et l'intégration dans `public/js/pages/aile.js`.
 
 ## Intégration au projet principal
-Le casino n'est pas un widget à part : c'est la mécanique de déplacement du labyrinthe (défi Lasergame). Il est relié au carnet d'enquête (un indice coûte 2 jetons, défi CESI) et au combat final (les jetons donnent des vies contre Pingu, défi KPS).
+Le casino est branché sur la boucle principale du jeu. On lit une œuvre (défi national), on choisit de garder ou de parier, et le résultat change le combat final contre Pingu (défi KPS). Les anomalies trouvées (défi CESI) rapportent aussi des améliorations.

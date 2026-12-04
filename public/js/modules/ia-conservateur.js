@@ -5,7 +5,7 @@
 
 const PHRASES = {
   debut: [
-    'Bienvenue. Lis les œuvres pour gagner des jetons, puis mise-les pour ouvrir les portes.',
+    'Bienvenue. Lis les œuvres en chemin : chacune te rend plus fort pour affronter Pingu à la sortie.',
     'Les souvenirs s’effacent vite. Choisis bien tes portes.',
   ],
   aide: [

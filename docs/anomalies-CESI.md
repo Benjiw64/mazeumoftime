@@ -8,8 +8,8 @@ Le site est un labyrinthe-musée des innovations de 2006 à 2046. Le scénario o
 **Nombre d'incohérences intégrées : 12.**
 
 ## Comment enquêter
-- Dans une aile, bouton **« Mode enquête »** : cliquer (ou Tab puis Entrée) sur un élément qui semble anormal. Un élément normal répond « Rien d'anormal ici ». Une anomalie trouvée rapporte 2 jetons et s'inscrit dans le carnet.
-- Bouton **« Indice (2 jetons) »** : relie l'enquête au casino du défi CGI.
+- Dans une aile, bouton **« Mode enquête »** : cliquer (ou Tab puis Entrée) sur un élément qui semble anormal. Un élément normal répond « Rien d'anormal ici ». Une anomalie trouvée rapporte une amélioration pour le combat final et s'inscrit dans le carnet.
+- Bouton **« Indice (+10 s) »** : donne un indice contre 10 secondes au chronomètre (donc un peu de score).
 - Page **Carnet d'enquête** (`/pages/carnet.html`) : compteur « X / 12 », indices achetés, explications, champ pour le code des coulisses, et message final quand tout est trouvé.
 
 ## Mode jury

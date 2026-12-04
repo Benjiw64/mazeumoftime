@@ -1,5 +1,5 @@
 // Contrôleur du labyrinthe-musée (aile Passé ou Futur, selon ?aile=…)
-import { creerAleatoire, genererLabyrinthe, voisinPar, cheminVers, DIRS, SECRETS } from '../modules/labyrinthe.js';
+import { creerAleatoire, genererLabyrinthe, voisinPar, cheminVers, DIRS, OPPOSE, SECRETS } from '../modules/labyrinthe.js';
 import { JEUX, probabilite, jouer } from '../modules/casino.js';
 import { creerConservateur } from '../modules/ia-conservateur.js';
 import { jouerSon, basculerMuet } from '../modules/sons.js';
@@ -11,11 +11,11 @@ import { lancerCombat } from '../modules/pingu.js';
 import { typeDe, rareteDe, etiquette } from '../modules/catalogue.js';
 
 const PARAMETRES = {
-  passe: { nom: 'Aile Passé · 2026 → 2006', largeur: 5, hauteur: 5, base: 0.65, maxEchecs: 2, jetons: 5, futur: false },
-  futur: { nom: 'Aile Futur · 2026 → 2046', largeur: 6, hauteur: 6, base: 0.5, maxEchecs: 3, jetons: 5, futur: true },
+  passe: { nom: 'Aile Passé · 2026 → 2006', largeur: 5, hauteur: 5, base: 0.55, maxEchecs: 2, futur: false },
+  futur: { nom: 'Aile Futur · 2026 → 2046', largeur: 6, hauteur: 6, base: 0.45, maxEchecs: 3, futur: true },
 };
 const NOMS_DIR = { n: 'Nord', e: 'Est', s: 'Sud', o: 'Ouest' };
-const COUT_MUR = 2;
+const TEMPS_MUR = 5; // casser un mur fissuré coûte du temps (le score baisse avec le temps)
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -44,7 +44,8 @@ const toutesOeuvres = lab.cellules.flatMap((c) => c.oeuvres);
 const etat = {
   position: lab.depart,
   precedente: null,
-  jetons: P.jetons,
+  forces: { degats: 0, vies: 0, vitesse: 0 },
+  points: 0,
   portes: 0,
   clics: 0,
   deplacements: 0,
@@ -96,9 +97,39 @@ function dire(message, type = 'info', anomalie = null) {
   appliquerEnquete();
 }
 
-function gagnerJetons(n) {
-  etat.jetons = Math.max(0, etat.jetons + n);
+// ───────── Améliorations pour le combat final (remplacent les jetons) ─────────
+// Sans amélioration, le visiteur arrive devant Pingu lent et fragile.
+const FORCE_MAX = 4;
+const NOMS_FORCES = { degats: '⚔ Dégâts', vies: '♥ Vie', vitesse: '≫ Vitesse' };
+
+function gagnerPoints(n, raison = '') {
+  if (n <= 0) return;
+  etat.points += n;
+  dire(`${raison ? `${raison} ` : ''}+${n} amélioration(s) à répartir.`, 'succes');
+  majAmeliorations();
 }
+
+function majAmeliorations() {
+  const f = etat.forces;
+  $('#hud-forces').textContent = `⚔ ${f.degats} · ♥ ${f.vies} · ≫ ${f.vitesse}`;
+  const zone = $('#ameliorations');
+  const reste = Object.values(f).some((v) => v < FORCE_MAX);
+  zone.hidden = etat.points <= 0 || !reste || etat.fini;
+  $('#points-libres').textContent = etat.points;
+  zone.querySelectorAll('[data-force]').forEach((b) => {
+    b.disabled = f[b.dataset.force] >= FORCE_MAX;
+    b.textContent = `${NOMS_FORCES[b.dataset.force]} (${f[b.dataset.force]}/${FORCE_MAX})`;
+  });
+}
+
+$('#ameliorations').addEventListener('click', (e) => {
+  const force = e.target.closest('[data-force]')?.dataset.force;
+  if (!force || etat.points <= 0 || etat.forces[force] >= FORCE_MAX) return;
+  etat.forces[force]++;
+  etat.points--;
+  jouerSon('jeton');
+  majAmeliorations();
+});
 
 // Vignette SVG générée à partir de l'identifiant de l'œuvre (aucune image externe)
 function visuel(oeuvre, classe = '', variation = 0) {
@@ -161,8 +192,7 @@ function badgeOeuvre(o) {
 
 // Description d'un passage depuis la salle actuelle (porte ou mur fissuré)
 function passage(lien) {
-  if (lien.type === 'mur') return { icone: '⛏', texte: `mur fissuré, à casser (${COUT_MUR} jetons)` };
-  if (lien.effet === 'verrou') return { icone: '🔒', texte: 'porte verrouillée, à ouvrir au casino' };
+  if (lien.type === 'mur') return { icone: '⛏', texte: `mur fissuré, à casser (+${TEMPS_MUR} secondes)` };
   if (lien.effet === 'mystere') return { icone: '?', texte: 'porte mystère (bonus, piège ou surprise)' };
   return { icone: '', texte: 'porte ouverte' };
 }
@@ -205,6 +235,9 @@ function dessinerCarte() {
       if (!lien) d.classList.add(`mur-${k}`);
       else if (lien.type === 'mur') d.classList.add(lien.destructible ? `fissure-${k}` : `mur-${k}`);
     }
+    // Chronologie visible : chaque salle affiche sa période (ex. « 2018–20 »)
+    const [debutP, finP] = c.periode.split('-');
+    d.append(el('span', { class: 'periode-case' }, `${debutP}–${finP.slice(-2)}`));
     const marque = c.i === etat.position ? '●' : c.i === lab.sortie ? '★' : '';
     if (marque) d.append(el('span', { class: 'marque' }, marque));
     if (dir && passage(ici.portes[dir]).icone) d.append(el('span', { class: 'porte-icone' }, passage(ici.portes[dir]).icone));
@@ -321,7 +354,6 @@ function dessinerSalle() {
 }
 
 function majHUD() {
-  $('#hud-jetons').textContent = etat.jetons;
   // Anomalie D1 : dans l'aile Futur, le chronomètre recule d'une seconde à 0:46
   let s = secondes();
   // (>= et non === : les pénalités de temps peuvent faire sauter la seconde 46)
@@ -364,9 +396,9 @@ function inspecter(cible) {
   let detail = a.explication;
   const oeuvre = toutesOeuvres.find((o) => o.id === cibles.A1);
   if (id === 'A1' && oeuvre) detail += ` « ${oeuvre.titre} » date bien de ${oeuvre.annee}.`;
-  gagnerJetons(2);
   jouerSon('jackpot');
-  dire(`Anomalie trouvée : « ${a.titre} » (+2 jetons). ${detail}`, 'succes');
+  dire(`Anomalie trouvée : « ${a.titre} ». ${detail}`, 'succes');
+  gagnerPoints(1, 'Récompense d’enquêteur :');
   majCompteurEnquete();
   majHUD();
   if (etatEnquete().trouvees.length === ANOMALIES.length) {
@@ -385,11 +417,10 @@ $('#bouton-indice').addEventListener('click', () => {
   const { trouvees, indices } = etatEnquete();
   const restantes = ANOMALIES.filter((a) => (a.aile === aile || a.aile === 'partout') && !trouvees.includes(a.id));
   if (!restantes.length) return dire('Plus aucune anomalie à trouver dans cette aile.');
-  if (etat.jetons < 2) return dire('Un indice coûte 2 jetons de curiosité.');
   const a = restantes.find((x) => !indices.includes(x.id)) || restantes[0];
-  etat.jetons -= 2;
+  etat.penalite += 10;
   noterIndice(a.id);
-  dire(`Indice (noté dans ton carnet) : ${a.indice}`, 'effet');
+  dire(`Indice (noté dans ton carnet, +10 s au chronomètre) : ${a.indice}`, 'effet');
   majHUD();
 });
 
@@ -416,7 +447,7 @@ function deplacerSans(i) {
 }
 
 // Séquence secrète « Rose des vents » : les 4 directions d'affilée, dans n'importe quel ordre.
-// Une seule fois par partie (sinon on pourrait tourner en rond autour de 4 salles pour gagner des jetons).
+// Une seule fois par partie (sinon on pourrait tourner en rond autour de 4 salles pour gagner des améliorations).
 let directions = [];
 let roseTrouvee = false;
 function traverser(dir) {
@@ -426,54 +457,54 @@ function traverser(dir) {
   directions = [...directions, dir].slice(-4);
   if (!roseTrouvee && new Set(directions).size === 4) {
     roseTrouvee = true;
-    gagnerJetons(5);
     jouerSon('jackpot');
-    dire('Rose des vents ! Nord, Sud, Est et Ouest d’affilée : +5 jetons (une seule fois par partie).', 'succes');
+    gagnerPoints(2, 'Rose des vents ! Nord, Sud, Est et Ouest d’affilée (une seule fois par partie) :');
     directions = [];
   }
   rafraichir();
 }
 
-// Toucher une salle voisine sur le plan : porte ouverte (on passe), verrouillée (casino),
-// mystère (effet révélé au passage, une seule fois) ou mur fissuré (à casser avec des jetons).
+// Toucher une salle voisine sur le plan : porte ouverte (on passe), porte mystère (effet révélé
+// au passage, une seule fois) ou mur fissuré (on le casse, ça coûte du temps).
 function aller(dir) {
   if (etat.fini || dialogueOuvert()) return;
   const lien = lab.cellules[etat.position].portes[dir];
   if (!lien) return;
   if (lien.type === 'mur') {
     if (!lien.destructible) return;
-    if (etat.jetons < COUT_MUR) return dire(`Casser ce mur fissuré coûte ${COUT_MUR} jetons. Lis des œuvres pour en gagner.`);
-    etat.jetons -= COUT_MUR;
     lien.type = 'porte';
     lien.effet = 'libre';
+    etat.penalite += TEMPS_MUR;
     jouerSon('succes');
-    dire(`Le mur fissuré s’effondre (−${COUT_MUR} jetons) : nouveau passage !`, 'succes');
+    dire(`Le mur fissuré s’effondre (+${TEMPS_MUR} s au chronomètre) : nouveau passage !`, 'succes');
     return traverser(dir);
   }
   jouerSon('porte');
-  if (lien.effet === 'verrou') return ouvrirCasino(dir);
   if (lien.effet === 'mystere') {
     const s = SECRETS[lien.secret] ?? SECRETS.bonus;
-    gagnerJetons(s.jetons);
-    lien.effet = s.devient ?? 'libre';
-    dire(`Porte mystère : ${s.texte}`, s.jetons > 0 ? 'succes' : s.devient ? 'effet' : 'echec');
-    if (s.devient) jouerSon('bizarre');
+    lien.effet = 'libre';
+    dire(`Porte mystère : ${s.texte}`, s.points ? 'succes' : 'effet');
+    if (s.points) gagnerPoints(s.points);
+    if (s.secondes) etat.penalite += s.secondes;
+    if (s.retour) {
+      // La porte claque : on la franchit, puis on est renvoyé aussitôt d'où l'on vient
+      jouerSon('bizarre');
+      traverser(dir);
+      if (!etat.fini) traverser(OPPOSE[dir]);
+      return;
+    }
   }
   traverser(dir);
 }
 
-// ───────── Casino ─────────
+// ───────── Casino : quitte ou double sur les améliorations d'une œuvre (défi CGI) ─────────
 function proba(jeu) {
   return probabilite({ base: P.base, ajustementIA: conservateur.ajustement, echecs: etat.echecs, maxEchecs: P.maxEchecs, jeu });
 }
 
-function ouvrirCasino(dir) {
-  if (etat.jetons === 0) {
-    etat.jetons += conservateur.preter();
-    dire(conservateur.phrase('pret'));
-  }
-  pari = { dir, resultat: null };
-  $('#casino-porte').textContent = `Pour ouvrir la porte ${NOMS_DIR[dir]}, mise des jetons. Tu en as ${etat.jetons}.`;
+function ouvrirCasino(mise) {
+  pari = { mise, resultat: null };
+  $('#casino-porte').textContent = `Tu mises ${mise} amélioration(s). Gagne et elles se multiplient ; perds et elles disparaissent.`;
   const liste = $('#casino-jeux');
   liste.replaceChildren();
   Object.entries(JEUX).forEach(([cle, j], k) => {
@@ -486,10 +517,7 @@ function ouvrirCasino(dir) {
   const aj = Math.round(conservateur.ajustement * 100);
   $('#casino-ia').textContent = `Aide du Conservateur (IA) : ${aj >= 0 ? '+' : ''}${aj} points. `
     + (etat.echecs ? `Pitié : +${etat.echecs * 10} points après ${etat.echecs} échec(s) d’affilée. ` : '')
-    + `Ouverture garantie après ${P.maxEchecs} échecs d’affilée.`;
-  const mise = $('#casino-mise');
-  mise.max = Math.min(5, etat.jetons);
-  mise.value = 1;
+    + `Victoire garantie après ${P.maxEchecs} échecs d’affilée.`;
   $('#casino-resultat').textContent = '';
   $('#casino-jouer').hidden = false;
   $('#casino-renoncer').hidden = false;
@@ -518,64 +546,52 @@ function suspense(jeu) {
 
 function recit(jeu, r, mise) {
   let texte;
-  if (jeu === 'piece') texte = r.gagne ? 'Face ! La porte s’ouvre.' : 'Pile… La porte reste close.';
+  if (jeu === 'piece') texte = r.gagne ? 'Face !' : 'Pile…';
   else if (jeu === 'cartes') {
     const haute = 3 + Math.floor(Math.random() * 11);
     const basse = 2 + Math.floor(Math.random() * (haute - 2));
-    texte = r.gagne ? `Ta carte : ${haute}, celle du Conservateur : ${basse}. Gagné !` : `Ta carte : ${basse}, celle du Conservateur : ${haute}. Perdu.`;
+    texte = r.gagne ? `Ta carte : ${haute}, celle du Conservateur : ${basse}.` : `Ta carte : ${basse}, celle du Conservateur : ${haute}.`;
   } else {
-    texte = `La bille s’arrête sur « ${rnd.choix(donnees.salles[aile])} » : ${r.gagne ? 'gagné !' : 'perdu.'}`;
+    texte = `La bille s’arrête sur « ${rnd.choix(donnees.salles[aile])} ».`;
   }
-  if (r.gagne) return `${texte}${r.gainNet > 0 ? ` +${r.gainNet} jeton(s).` : ' Mise récupérée.'} La porte reste ouverte pour la suite.`;
-  return `${texte} Tu perds ${mise} jeton(s) et restes dans cette salle.`;
+  return r.gagne
+    ? `${texte} Gagné : ${mise + r.gainNet} amélioration(s) au lieu de ${mise} !`
+    : `${texte} Perdu : les ${mise} amélioration(s) s’envolent.`;
 }
 
 $('#casino-jouer').addEventListener('click', async () => {
   const jeu = $('#casino-jeux input:checked')?.value || 'piece';
-  const mise = Math.max(1, Math.min(Number.parseInt($('#casino-mise').value, 10) || 1, etat.jetons));
   const p = proba(jeu);
   $('#casino-jouer').hidden = true;
   $('#casino-renoncer').hidden = true;
-  const r = jouer(Math.random, p, jeu, mise);
+  const r = jouer(Math.random, p, jeu, pari.mise);
   if (!animationsReduites()) await suspense(jeu);
   const avis = conservateur.noterPari(r.gagne);
   if (r.gagne) {
     etat.echecs = 0;
-    gagnerJetons(r.gainNet);
     jouerSon('succes');
   } else {
     etat.echecs++;
-    etat.jetons = Math.max(0, etat.jetons - mise);
     jouerSon('echec');
   }
   pari.resultat = r;
-  $('#casino-resultat').textContent = recit(jeu, r, mise);
+  $('#casino-resultat').textContent = recit(jeu, r, pari.mise);
   if (avis) dire(avis, 'effet');
-  majHUD();
   $('#casino-continuer').hidden = false;
   $('#casino-continuer').focus();
 });
 
 $('#casino-continuer').addEventListener('click', () => $('#dialogue-casino').close());
-$('#casino-renoncer').addEventListener('click', () => {
-  pari = null;
-  $('#dialogue-casino').close();
-  dire('Tu laisses la porte fermée.');
-});
+$('#casino-renoncer').addEventListener('click', () => $('#dialogue-casino').close());
 
-// Fermeture (bouton Continuer ou touche Échap) : on applique le résultat du pari
+// Fermeture (Continuer, « je garde » ou Échap) : on applique le résultat ; sans pari joué, on garde la mise
 $('#dialogue-casino').addEventListener('close', () => {
-  if (!pari?.resultat) {
-    pari = null;
-    return;
-  }
-  const { dir, resultat: r } = pari;
+  if (!pari) return;
+  const { mise, resultat: r } = pari;
   pari = null;
-  if (r.gagne) {
-    lab.cellules[etat.position].portes[dir].effet = 'libre'; // déverrouillée pour de bon
-    return traverser(dir);
-  }
-  rafraichir();
+  if (!r) gagnerPoints(mise, 'Tu gardes tes améliorations.');
+  else if (r.gagne) gagnerPoints(mise + r.gainNet, 'Quitte ou double gagné.');
+  else dire('Quitte ou double perdu : pas d’amélioration cette fois.', 'echec');
 });
 
 // ───────── Œuvres ─────────
@@ -583,11 +599,12 @@ function lireOeuvre(o) {
   const d = $('#dialogue-oeuvre');
   const corps = $('#oeuvre-corps');
   const ouverture = Date.now();
+  const bonus = rareteDe(o).bonus;
   corps.replaceChildren(
     visuel(o, 'grand'),
     el('h2', { id: 'oeuvre-titre' }, o.titre),
     el('p', { class: 'avis' }, `${o.annee} · ${o.auteur}${o.fictif ? ' · œuvre imaginée (fiction)' : ''}`),
-    el('p', { class: `etiquette rarete-${o.rarete || 'commune'}` }, `${typeDe(o).icone} ${etiquette(o)}${rareteDe(o).bonus ? ` · +${rareteDe(o).bonus} jeton(s) de rareté` : ''}`),
+    el('p', { class: `etiquette rarete-${o.rarete || 'commune'}` }, `${typeDe(o).icone} ${etiquette(o)}${bonus ? ` · +${bonus} amélioration(s) de rareté` : ''}`),
     el('p', {}, o.description),
     el('p', {}, `Le saviez-vous ? ${o.anecdote}`),
   );
@@ -597,17 +614,27 @@ function lireOeuvre(o) {
   const message = el('p', { class: 'succes', role: 'status' });
   corps.append(zone, message);
 
-  const valider = (gainBase, texte) => {
-    const gain = gainBase + rareteDe(o).bonus;
-    if (!etat.lues.has(o.id)) {
-      etat.lues.add(o.id);
-      gagnerJetons(gain);
-      conservateur.noterLecture(o, (Date.now() - ouverture) / 1000);
-      jouerSon('jeton');
-      dire(`« ${o.titre} » consultée : +${gain} jeton(s) de curiosité.`, 'succes');
-    }
-    message.textContent = texte;
-    zone.replaceChildren();
+  // Une œuvre lue rapporte des améliorations : on peut les garder, ou les jouer au casino
+  const valider = (base, texte) => {
+    if (etat.lues.has(o.id)) return;
+    etat.lues.add(o.id);
+    conservateur.noterLecture(o, (Date.now() - ouverture) / 1000);
+    jouerSon('jeton');
+    const n = base + bonus;
+    message.textContent = `${texte} Tu gagnes ${n} amélioration(s).`;
+    const garder = el('button', { type: 'button' }, `Garder (+${n})`);
+    const jouerCasino = el('button', { type: 'button', class: 'secondaire' }, 'Quitte ou double au casino');
+    let casino = false;
+    garder.addEventListener('click', () => d.close());
+    jouerCasino.addEventListener('click', () => { casino = true; d.close(); });
+    zone.replaceChildren(garder, jouerCasino);
+    // Un seul gain, appliqué à la fermeture : « Garder », Échap ou Fermer = garder ; sinon casino
+    d.addEventListener('close', () => {
+      zone.replaceChildren();
+      if (casino) ouvrirCasino(n);
+      else gagnerPoints(n, `« ${o.titre} » consultée.`);
+    }, { once: true });
+    garder.focus();
     rafraichir();
   };
 
@@ -620,8 +647,8 @@ function lireOeuvre(o) {
     for (const { texte, i } of ordre) {
       const b = el('button', { type: 'button', class: 'secondaire' }, texte);
       b.addEventListener('click', () => valider(
-        i === q.bonne ? 3 : 1,
-        i === q.bonne ? 'Bonne réponse !' : `Raté : la bonne réponse était « ${q.choix[q.bonne]} ». Un jeton pour ta curiosité.`,
+        i === q.bonne ? 2 : 1,
+        i === q.bonne ? 'Bonne réponse !' : `Raté : la bonne réponse était « ${q.choix[q.bonne]} ».`,
       ));
       zone.append(b);
     }
@@ -640,7 +667,7 @@ function lireOeuvre(o) {
       b.textContent = 'J’ai lu cette œuvre';
     }, 1000);
     d.addEventListener('close', () => clearInterval(minuteurLecture), { once: true });
-    b.addEventListener('click', () => valider(2, 'Merci de ta visite !'));
+    b.addEventListener('click', () => valider(1, 'Merci de ta visite !'));
     zone.append(b);
   }
   d.showModal();
@@ -657,12 +684,20 @@ async function terminer() {
   const temps = secondes(); // le temps du combat n'est pas compté
   dire(`Pingu bloque la sortie de l’aile ${aile === 'passe' ? 'Passé' : 'Futur'} !`, 'alerte');
 
+  // Améliorations pas encore réparties : on les répartit à tour de rôle avant le combat
+  const ordre = ['degats', 'vies', 'vitesse'];
+  for (let k = 0; etat.points > 0 && ordre.some((f) => etat.forces[f] < FORCE_MAX); k++) {
+    const f = ordre[k % 3];
+    if (etat.forces[f] < FORCE_MAX) { etat.forces[f]++; etat.points--; }
+  }
+  majAmeliorations();
+
   // Combat final dans la page (défi KPS) ; toujours passable, jamais bloquant
-  const combat = await lancerCombat({ aile, jetons: etat.jetons, lues: etat.lues.size });
+  const combat = await lancerCombat({ aile, forces: etat.forces });
   const bonus = combat.victoire ? (aile === 'futur' ? 500 : 300) + combat.vies * 50 : 0;
   // Les salles découvertes (et non les portes franchies) rapportent des points : impossible de gonfler
   // son score en faisant des allers-retours entre deux salles.
-  const score = Math.max(0, Math.round(1000 + etat.lues.size * 40 + etat.visitees.size * 10 + etat.jetons * 5 - temps * 2 + bonus));
+  const score = Math.max(0, Math.round(1000 + etat.lues.size * 40 + etat.visitees.size * 10 - temps * 2 + bonus));
 
   // Progression locale (jamais envoyée) : parties, œuvres déjà vues, Pingu battus
   const progression = lire(CLES.progression, {});
@@ -681,7 +716,7 @@ async function terminer() {
     ? `Pingu vaincu : +${bonus} points.${battus.passe && battus.futur ? ' Tu as battu les deux Pingu : les souvenirs de 2006 à 2046 sont sauvés. Fin spéciale débloquée, merci d’avoir sauvé le musée !' : ''}`
     : combat.passe ? 'Combat contre Pingu passé : pas de bonus cette fois.' : 'Pingu a gagné ce combat : pas de bonus cette fois.';
   $('#fin').classList.toggle('fin-speciale', Boolean(battus.passe && battus.futur && combat.victoire));
-  $('#fin-stats').textContent = `Temps : ${formatTemps(temps)} · Salles découvertes : ${etat.visitees.size}/${lab.cellules.length} · Portes franchies : ${etat.portes} · Œuvres : ${etat.lues.size}/${toutesOeuvres.length} · Jetons : ${etat.jetons} · Clics : ${etat.clics}`;
+  $('#fin-stats').textContent = `Temps : ${formatTemps(temps)} · Salles découvertes : ${etat.visitees.size}/${lab.cellules.length} · Portes franchies : ${etat.portes} · Œuvres : ${etat.lues.size}/${toutesOeuvres.length} · Forces : ⚔ ${etat.forces.degats} ♥ ${etat.forces.vies} ≫ ${etat.forces.vitesse} · Clics : ${etat.clics}`;
   monterFormulaireScore($('#fin-formulaire'), score, aile);
   const autre = aile === 'passe' ? 'futur' : 'passe';
   $('#autre-aile').href = `?aile=${autre}`;
@@ -717,4 +752,5 @@ if (aile === 'futur') {
   dire(`Pingu te souhaite la bienvenue pour ta ${visite === 1 ? '1re' : `${visite}e`} visite du musée.`, 'info', 'C3');
 }
 majCompteurEnquete();
+majAmeliorations();
 rafraichir();

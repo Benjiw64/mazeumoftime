@@ -28,15 +28,18 @@
 .hud .actions .bouton, .hud .actions button { padding: 0.55rem 0.8rem; font-size: 0.7rem; }
 
 .jeu-grille { display: grid; grid-template-columns: 1fr; gap: 2rem 2.5rem; margin-top: 1.5rem; }
-@media (min-width: 52rem) { .jeu-grille { grid-template-columns: minmax(16rem, 26rem) 1fr; } }
+@media (min-width: 52rem) { .jeu-grille { grid-template-columns: minmax(22rem, 3fr) minmax(16rem, 2fr); } }
 .zone-carte h2, .zone-salle h2 { margin-top: 0; }
 
-/* ───── Le plan ───── */
-.carte-lab { display: grid; aspect-ratio: 1; max-width: 26rem; border: 3px solid var(--encre); background: var(--papier-2); }
+/* ───── Le plan : il occupe la plus grande colonne ───── */
+.carte-lab { display: grid; aspect-ratio: 1; width: 100%; max-width: 42rem; border: 3px solid var(--encre); background: var(--papier-2); }
 .carte-lab .case {
-  position: relative; display: grid; place-items: center; align-content: center; gap: 3px;
-  border: 2px solid transparent; color: var(--encre); font-size: 1.05rem; min-height: 3rem;
+  position: relative; display: grid; place-items: center; align-content: center; gap: 4px;
+  border: 2px solid transparent; color: var(--encre); font-size: 1.2rem; min-height: 3.5rem;
 }
+.case .periode-case { position: absolute; top: 3px; left: 5px; font-family: var(--machine); font-size: 0.62rem; letter-spacing: 0.02em; color: var(--encre-douce); font-variant-numeric: lining-nums; }
+.case.actuelle .periode-case, button.case.touchable:hover .periode-case { color: inherit; }
+@media (max-width: 30rem) { .case .periode-case { font-size: 0.5rem; } }
 .case.inconnue { background: repeating-linear-gradient(-45deg, var(--filet) 0 1px, transparent 1px 10px); }
 .case.portee-2 { background: var(--surface); }
 .case.portee-1 { background: var(--surface); }
@@ -106,6 +109,11 @@ button.case.touchable:hover .badge, button.case.touchable:focus-visible .badge {
 .mode-enquete .inspectable:hover, .mode-enquete .inspectable:focus-visible { outline: 2px solid var(--vermillon); }
 .jury [data-anomalie] { outline: 3px dashed #ff2fbf !important; outline-offset: 2px; }
 .ombre-pingu { width: 1rem; height: 1.4rem; margin-left: 0.3rem; vertical-align: middle; opacity: 0.55; }
+
+/* Améliorations à répartir */
+.ameliorations { margin: 0.75rem 0 0.25rem; padding: 0.9rem 1.1rem; border: 1.5px solid var(--vermillon); background: var(--surface); }
+.ameliorations h2 { margin: 0; font-size: 1.15rem; }
+.ameliorations .actions { margin-top: 0.6rem; }
 
 /* Casino */
 #casino-jeux { display: grid; gap: 0.4rem; }

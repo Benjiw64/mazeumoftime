@@ -22,10 +22,15 @@ Sur la page du labyrinthe, le terrain change à chaque partie, puisque le plan e
 - **Histoire** : gardien des souvenirs, il vérifie que le visiteur les mérite. Il y a une scène de victoire (« Tu mérites ces souvenirs ») et une scène de défaite (« Pingu garde les souvenirs… pour cette fois »). Battre les deux Pingu débloque une **fin spéciale**, affichée aussi dans le hall.
 - **Pingu du Passé** : 30 points de vie, une boule de neige visée toutes les 1,5 s environ, déplacement lent.
 - **Pingu du Futur** : 50 points de vie, rafales de 3 boules, déplacements par sauts « glitch ». Pas de malus aléatoire : la difficulté vient seulement de sa résistance et de ses tirs.
-- **La curiosité est récompensée** : les jetons gagnés dans le labyrinthe donnent des vies (3 de base, +1 tous les 5 jetons, 5 au maximum), et les œuvres lues augmentent les dégâts (+1 toutes les 4 œuvres, 3 au maximum). Une victoire rapporte des points au classement : 300 dans l'aile Passé, 500 dans l'aile Futur, plus 50 par vie restante.
+- **La curiosité est récompensée** : chaque œuvre lue dans le labyrinthe donne des améliorations que le joueur répartit entre trois forces, de 0 à 4 chacune :
+  - **dégâts** : 1 par tir de base, jusqu'à 5 ;
+  - **vie** : 2 vies de base, jusqu'à 6 ;
+  - **vitesse** : marche de 150 à 250 px/s, un tir toutes les 0,65 s à 0,41 s.
+  
+  Celui qui fonce vers la sortie sans rien lire arrive lent, fragile et peu dangereux. Les améliorations non réparties sont distribuées automatiquement avant le combat. Une victoire rapporte des points au classement : 300 dans l'aile Passé, 500 dans l'aile Futur, plus 50 par vie restante.
 
 ## Commandes et accessibilité
-- **Clavier** : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d'une plateforme, X ou K pour lancer un jeton (légèrement attiré par Pingu), Échap pour la pause.
+- **Clavier** : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d'une plateforme, X ou K pour tirer (le projectile est légèrement attiré par Pingu), Échap pour la pause.
 - **Tactile** : boutons de 48 px en bas de l'écran.
 - **Jamais bloquant** : « Passer le combat » dans l'introduction et dans la pause, une revanche, une durée maximale avec compte à rebours affiché, et pause automatique si l'onglet est masqué.
 - **Lecteurs d'écran** : l'état du combat est annoncé (zone `role="status"`), et les panneaux sont des dialogues qui reçoivent le focus.

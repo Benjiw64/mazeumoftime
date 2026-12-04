@@ -55,16 +55,21 @@ export function dessinerPingu(futur = false) {
 
 /**
  * Lance le combat. Résout { victoire, passe, vies } quand le visiteur termine ou passe le combat.
- * jetons → vies bonus, œuvres lues → dégâts bonus (la curiosité est récompensée).
+ * forces = améliorations gagnées dans le labyrinthe (0 à 4 chacune) : sans elles, le visiteur est
+ * lent, fragile et fait peu de dégâts ; avec, il devient un vrai adversaire pour Pingu.
  */
-export function lancerCombat({ aile = 'passe', jetons = 0, lues = 0, annoncer = () => {} } = {}) {
+export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} } = {}) {
   return new Promise((resoudre) => {
     const N = NIVEAUX[aile] ?? NIVEAUX.passe;
     const futur = aile === 'futur';
     const reduit = animationsReduites();
     const tempo = reduit ? 0.75 : 1;
-    const viesMax = 3 + Math.min(2, Math.floor(jetons / 5));
-    const degats = 1 + Math.min(2, Math.floor(lues / 4));
+    // Sans amélioration : 2 vies, 1 dégât, lent (150 px/s) et un tir toutes les 0,65 s
+    const niveau = (f) => Math.max(0, Math.min(4, Number(forces[f]) || 0));
+    const viesMax = 2 + niveau('vies');
+    const degats = 1 + niveau('degats');
+    const vitesseMarche = 150 + 25 * niveau('vitesse');
+    const cadenceTir = 0.65 - 0.06 * niveau('vitesse');
     const html = document.documentElement;
     const ancienOverflow = html.style.overflow;
 
@@ -152,7 +157,7 @@ export function lancerCombat({ aile = 'passe', jetons = 0, lues = 0, annoncer = 
 
       // Joueur
       const dx = (touches.has('d') ? 1 : 0) - (touches.has('g') ? 1 : 0);
-      J.vx = dx * 250 * tempo;
+      J.vx = dx * vitesseMarche * tempo;
       if (touches.has('saut') && J.sol) { J.vy = -640; J.sol = false; }
       J.vy += 1700 * dt;
       const ancienBas = J.y + J.h;
@@ -178,7 +183,7 @@ export function lancerCombat({ aile = 'passe', jetons = 0, lues = 0, annoncer = 
       J.invuln -= dt;
       J.recharge -= dt;
       if (touches.has('tir') && J.recharge <= 0) {
-        J.recharge = 0.4;
+        J.recharge = cadenceTir;
         const cx = J.x + J.l / 2, cy = J.y;
         const vx = P.x + P.l / 2 - cx, vy = P.y + P.h / 2 - cy, n = Math.hypot(vx, vy) || 1;
         tirs.push(projectile('jeton-vol', cx, cy, (vx / n) * 560, (vy / n) * 560));
@@ -250,7 +255,7 @@ export function lancerCombat({ aile = 'passe', jetons = 0, lues = 0, annoncer = 
       pingu.style.transform = `translate(${P.x}px, ${P.y}px)`;
       pingu.classList.toggle('glitch', P.glitch > 0 && !reduit);
       for (const p of [...boules, ...tirs]) p.n.style.transform = `translate(${p.x - p.r}px, ${p.y - p.r}px)`;
-      vies.textContent = `${'♥'.repeat(J.vies)}${'♡'.repeat(Math.max(0, viesMax - J.vies))} · ${degats} dégât${degats > 1 ? 's' : ''} par jeton · ⏱ ${Math.ceil(restant)} s`;
+      vies.textContent = `${'♥'.repeat(J.vies)}${'♡'.repeat(Math.max(0, viesMax - J.vies))} · ${degats} dégât${degats > 1 ? 's' : ''} par tir · ⏱ ${Math.ceil(restant)} s`;
     }
 
     // ───── Panneaux (intro, pause, fin) ─────
@@ -286,7 +291,9 @@ export function lancerCombat({ aile = 'passe', jetons = 0, lues = 0, annoncer = 
       const texte = [
         `${N.nom}, gardien des souvenirs, bloque la sortie. Il veut vérifier que tu mérites ce que tu as vu.`,
         'La page devient l’arène : les titres sont des plateformes, les paragraphes, les cases du plan et le tableau de bord te protègent de ses boules de neige (ils cèdent après deux impacts) et les boutons sont des tremplins.',
-        `Ta curiosité t’aide : ${viesMax} vies grâce à tes jetons, ${degats} dégât${degats > 1 ? 's' : ''} par jeton grâce aux œuvres lues.`,
+        niveau('vies') + niveau('degats') + niveau('vitesse') === 0
+          ? `Tu n’as pris aucune amélioration en route : ${viesMax} vies, ${degats} dégât par tir, et tu es lent. Bon courage…`
+          : `Tes améliorations : ${viesMax} vies, ${degats} dégât${degats > 1 ? 's' : ''} par tir, vitesse ${niveau('vitesse')}/4.`,
         `Le combat dure au plus ${N.duree} secondes, avec une seule revanche possible.`,
         'Commandes : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d’une plateforme, X ou K pour lancer un jeton, Échap pour la pause. Boutons tactiles en bas de l’écran.',
       ];

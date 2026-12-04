@@ -27,20 +27,18 @@ export function creerAleatoire(graine) {
   return rnd;
 }
 
-// Trois sortes de portes seulement, toutes visibles sur le plan :
-// - libre : on passe sans jouer ;
-// - verrou : il faut gagner au casino (une fois ouverte, elle le reste) ;
-// - mystere : l'effet est caché jusqu'au passage (bonus +2 jetons, piège −1 jeton, ou porte qui
-//   claque et se verrouille derrière toi : l'effet de la porte change en cours de partie).
+// Deux sortes de portes, toutes visibles sur le plan (aucune porte verrouillée) :
+// - libre : on passe ;
+// - mystere : l'effet est caché jusqu'au passage (amélioration offerte, piège de +10 s, ou porte qui
+//   claque et renvoie dans la salle précédente) ; ensuite elle devient une porte ordinaire.
 export const EFFETS = {
-  libre: { nom: 'Porte ouverte', icone: '', poids: { passe: 55, futur: 45 } },
-  verrou: { nom: 'Porte verrouillée', icone: '🔒', poids: { passe: 30, futur: 38 } },
-  mystere: { nom: 'Porte mystère', icone: '?', poids: { passe: 15, futur: 17 } },
+  libre: { nom: 'Porte ouverte', icone: '', poids: { passe: 82, futur: 78 } },
+  mystere: { nom: 'Porte mystère', icone: '?', poids: { passe: 18, futur: 22 } },
 };
 export const SECRETS = {
-  bonus: { texte: 'c’était un bonus, +2 jetons !', jetons: 2 },
-  piege: { texte: 'c’était un piège, −1 jeton.', jetons: -1 },
-  referme: { texte: 'elle claque derrière toi et se verrouille ! Pour revenir, il faudra passer par le casino.', jetons: 0, devient: 'verrou' },
+  bonus: { texte: 'c’était un bonus : une amélioration offerte !', points: 1 },
+  piege: { texte: 'c’était un piège : +10 secondes au chronomètre.', secondes: 10 },
+  referme: { texte: 'elle claque et te renvoie dans la salle d’où tu venais !', retour: true },
 };
 
 function tirerSecret(rnd, futur) {
@@ -136,31 +134,44 @@ export function genererLabyrinthe({ largeur, hauteur, periodes, oeuvres, rnd, fu
     pile.push(v);
   }
 
-  // 3. Quelques boucles (plusieurs chemins possibles), sortes de portes, murs fissurés (destructibles)
+  // 3. Quelques boucles (plusieurs chemins possibles) et sortes de portes
   for (const lien of liens) {
     if (lien.type === 'mur' && rnd() < 0.12) lien.type = 'porte';
     if (lien.type === 'porte') {
       lien.effet = tirerEffet(rnd, futur);
       if (lien.effet === 'mystere') lien.secret = tirerSecret(rnd, futur);
-    } else if (rnd() < 0.25) lien.destructible = true;
+    }
   }
 
-  // 4. Sortie = salle la plus lointaine ; les périodes suivent la distance depuis l'entrée
+  // 4. Sortie = salle la plus lointaine ; les périodes suivent la distance depuis l'entrée,
+  //    donc la chronologie avance d'au plus une période à chaque porte franchie.
   const { distances } = parcours(lab, 0);
   const max = Math.max(...distances);
   lab.sortie = distances.indexOf(max);
-  for (const c of cellules) {
-    c.periode = periodes[Math.min(periodes.length - 1, Math.floor((distances[c.i] / (max + 1)) * periodes.length))];
+  const rang = (i) => Math.min(periodes.length - 1, Math.floor((distances[i] / (max + 1)) * periodes.length));
+  for (const c of cellules) c.periode = periodes[rang(c.i)];
+
+  // 5. Murs fissurés (raccourcis) seulement entre salles de périodes identiques ou voisines :
+  //    un raccourci fait gagner du chemin, jamais sauter des années.
+  for (const lien of liens) {
+    if (lien.type === 'mur' && Math.abs(rang(lien.a) - rang(lien.b)) <= 1 && rnd() < 0.3) lien.destructible = true;
   }
 
-  // 5. Œuvres placées dans leur période, une seule par salle (beaucoup de salles restent vides) ;
-  //    s'il n'y a plus de salle libre dans la période, une deuxième œuvre est acceptée.
-  for (const p of periodes) {
-    const cases = rnd.melanger(cellules.filter((c) => c.periode === p && c.i !== 0 && c.i !== lab.sortie));
-    rnd.melanger(oeuvres.filter((o) => o.salle === p)).forEach((o, k) => {
-      const c = cases[k] ?? cases[k % Math.max(1, cases.length)];
-      if (c && c.oeuvres.length < 2) c.oeuvres.push(o);
-    });
-  }
+  // 6. Œuvres placées dans leur période, dans la salle qui en a le moins (une par salle tant que c'est
+  //    possible : beaucoup de salles restent vides). La salle de départ ne sert qu'en dernier recours,
+  //    la sortie jamais (c'est la salle du combat). Aucune œuvre n'est perdue.
+  //    Si une période n'a pas de salle utilisable (souvent la dernière, réduite à la sortie),
+  //    ses œuvres vont dans la période voisine la plus proche.
+  const utilisables = (r) => cellules.filter((c) => rang(c.i) === r && c.i !== lab.sortie && c.i !== 0);
+  periodes.forEach((p, r) => {
+    let cases = utilisables(r);
+    for (let ecart = 1; !cases.length && ecart < periodes.length; ecart++) cases = [...utilisables(r - ecart), ...utilisables(r + ecart)];
+    if (!cases.length) cases = cellules.filter((c) => c.i !== lab.sortie);
+    cases = rnd.melanger(cases);
+    for (const o of rnd.melanger(oeuvres.filter((x) => x.salle === p))) {
+      if (!cases.length) break;
+      cases.reduce((moins, c) => (c.oeuvres.length < moins.oeuvres.length ? c : moins)).oeuvres.push(o);
+    }
+  });
   return lab;
 }
