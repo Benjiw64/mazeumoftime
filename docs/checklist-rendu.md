@@ -10,7 +10,7 @@
 ## Déploiement
 - [x] Créer l'espace de stockage KV, copier son identifiant dans `wrangler.toml`, puis lancer `npx wrangler deploy`.
 - [ ] Relier Cloudflare au dépôt GitHub (Workers & Pages → mazeumoftime → Settings → Build) pour que chaque envoi redéploie le site.
-- [ ] Ouvrir le site en ligne : le hall, les deux ailes, le carnet, le classement, les statistiques et les pages légales s'affichent.
+- [ ] Ouvrir le site en ligne : le hall, les deux ailes, le classement, les statistiques et les pages légales s'affichent.
 - [ ] Aucune erreur dans la console du navigateur, hormis le message volontaire de l'anomalie D2.
 - [ ] Aucun cookie dans le panneau Stockage, et aucune requête vers un autre domaine.
 - [ ] Faire une visite témoin de `/pages/plan-du-site.html` et vérifier qu'elle apparaît dans les statistiques.
@@ -20,7 +20,7 @@
 - [ ] Jouer une partie dans chaque aile jusqu'à Pingu, au clavier puis sur téléphone.
 - [ ] Vérifier que la carte ne montre que les salles à 1 ou 2 portes, avec le type et la rareté des œuvres.
 - [ ] Battre les deux Pingu : la fin spéciale s'affiche à la fin de la partie et dans le hall.
-- [ ] Trouver les 12 anomalies avec `?jury=2046`, puis vérifier le carnet.
+- [ ] Vérifier les 13 détails erronés avec `?jury=2046` (voir `docs/anomalies-CESI.md`).
 
 ## Envois
 - [ ] **CESI** : PDF de `docs/anomalies-CESI.md` à jgallet@cesi.fr.

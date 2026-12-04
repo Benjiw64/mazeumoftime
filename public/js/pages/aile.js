@@ -6,7 +6,7 @@ import { jouerSon, basculerMuet } from '../modules/sons.js';
 import { monterFormulaireScore } from '../modules/classement.js';
 import { lire, ecrire, CLES } from '../modules/stockage.js';
 import { animationsReduites } from '../modules/accessibilite.js';
-import { ANOMALIES, marquerTrouvee, etatEnquete, noterIndice, modeJury } from '../modules/anomalies.js';
+import { modeJury } from '../modules/anomalies.js';
 import { lancerCombat } from '../modules/pingu.js';
 import { typeDe, rareteDe, etiquette } from '../modules/catalogue.js';
 
@@ -69,12 +69,11 @@ const cibles = aile === 'passe'
   : { A2: toutesOeuvres[0]?.id, B2: toutesOeuvres[1]?.id, B3: premiereSalle(5), B4: cheminSortie[cheminSortie.length - 2], C2: premiereSalle(3) };
 const visitesSalle = new Map([[lab.depart, 1]]);
 let finHoquet = 0;
-let enquete = false;
 let minuteurCorruption = null;
 if (modeJury()) document.body.classList.add('jury');
 
+// Marque un détail erroné volontaire (visible seulement en mode jury, ?jury=2046)
 function inspectable(element, anomalie) {
-  element.classList.add('inspectable');
   if (anomalie) element.dataset.anomalie = anomalie;
   else delete element.dataset.anomalie;
   return element;
@@ -95,7 +94,6 @@ function dire(message, type = 'info', anomalie = null) {
   const journal = $('#journal');
   journal.prepend(inspectable(el('li', { class: type }, message), anomalie));
   while (journal.children.length > 6) journal.lastElementChild.remove();
-  appliquerEnquete();
 }
 
 // ───────── Améliorations pour le combat final (remplacent les jetons) ─────────
@@ -354,9 +352,10 @@ function dessinerSalle() {
     const bouton = el('button', { type: 'button', class: lue ? 'secondaire' : '' }, lue ? 'Revoir (déjà consultée)' : 'Consulter l’œuvre');
     bouton.addEventListener('click', () => lireOeuvre(o));
     // Anomalies A1 (date décalée), A2 (auteur changé), B2 (vignette qui change à chaque retour)
-    const annee = o.id === cibles.A1 ? o.annee + 1 : o.annee;
+    // Date complète si l'œuvre en a une (ex. « 31 février 2029 », elle-même un détail erroné)
+    const annee = o.id === cibles.A1 ? o.annee + 1 : (o.date ?? o.annee);
     const auteur = o.id === cibles.A2 ? 'Pingu & associés' : o.auteur;
-    const anomalieLigne = (o.id === cibles.A1 && 'A1') || (o.id === cibles.A2 && 'A2') || null;
+    const anomalieLigne = (o.id === cibles.A1 && 'A1') || (o.id === cibles.A2 && 'A2') || (o.date?.startsWith('31 février') && 'A4') || null;
     const retours = o.id === cibles.B2 ? (visitesSalle.get(c.i) || 1) - 1 : 0;
     const image = inspectable(el('div'), retours > 0 ? 'B2' : null);
     image.append(visuel(o, '', retours));
@@ -389,68 +388,8 @@ function rafraichir() {
   dessinerCarte();
   dessinerSalle();
   majHUD();
-  appliquerEnquete();
   if (!etat.fini && etat.position === lab.sortie) terminer();
 }
-
-// ───────── Mode enquête et carnet (défi CESI) ─────────
-function appliquerEnquete() {
-  $('main').classList.toggle('mode-enquete', enquete);
-  document.querySelectorAll('.inspectable').forEach((e) => {
-    if (enquete) e.tabIndex = 0;
-    else e.removeAttribute('tabindex');
-  });
-}
-
-function majCompteurEnquete() {
-  $('#compteur-anomalies').textContent = `${etatEnquete().trouvees.length} / ${ANOMALIES.length}`;
-}
-
-function inspecter(cible) {
-  const id = cible.dataset.anomalie;
-  if (!id) return dire('Rien d’anormal ici… ou alors c’est très bien caché.');
-  const a = ANOMALIES.find((x) => x.id === id);
-  if (!marquerTrouvee(id)) return dire(`Déjà notée dans ton carnet : « ${a.titre} ».`);
-  let detail = a.explication;
-  const oeuvre = toutesOeuvres.find((o) => o.id === cibles.A1);
-  if (id === 'A1' && oeuvre) detail += ` « ${oeuvre.titre} » date bien de ${oeuvre.annee}.`;
-  jouerSon('jackpot');
-  dire(`Anomalie trouvée : « ${a.titre} ». ${detail}`, 'succes');
-  gagnerPoints(1, 'Récompense d’enquêteur :');
-  majCompteurEnquete();
-  majHUD();
-  if (etatEnquete().trouvees.length === ANOMALIES.length) {
-    dire('Toutes les anomalies sont dans ton carnet : tu as réparé la Matrice des souvenirs. Pingu va devoir trouver autre chose…', 'succes');
-  }
-}
-
-$('#bouton-enquete').addEventListener('click', (e) => {
-  enquete = !enquete;
-  e.currentTarget.setAttribute('aria-pressed', String(enquete));
-  e.currentTarget.textContent = enquete ? 'Quitter le mode enquête' : 'Mode enquête';
-  dire(enquete ? 'Mode enquête : clique (ou Tab puis Entrée) sur ce qui te semble anormal.' : 'Mode enquête désactivé.');
-});
-
-$('#bouton-indice').addEventListener('click', () => {
-  const { trouvees, indices } = etatEnquete();
-  const restantes = ANOMALIES.filter((a) => (a.aile === aile || a.aile === 'partout') && !trouvees.includes(a.id));
-  if (!restantes.length) return dire('Plus aucune anomalie à trouver dans cette aile.');
-  const a = restantes.find((x) => !indices.includes(x.id)) || restantes[0];
-  etat.penalite += 10;
-  noterIndice(a.id);
-  dire(`Indice (noté dans ton carnet, +10 s au chronomètre) : ${a.indice}`, 'effet');
-  majHUD();
-});
-
-// En mode enquête, un clic sur un élément inspectable l'examine au lieu de l'activer
-$('main').addEventListener('click', (e) => {
-  if (!enquete) return;
-  const cible = e.target.closest('.inspectable');
-  if (!cible) return;
-  e.preventDefault();
-  e.stopPropagation();
-  inspecter(cible);
-}, true);
 
 // ───────── Déplacements ─────────
 function deplacerSans(i) {
@@ -705,7 +644,7 @@ function lireOeuvre(o) {
   corps.replaceChildren(
     visuel(o, 'grand'),
     el('h2', { id: 'oeuvre-titre' }, o.titre),
-    el('p', { class: 'avis' }, `${o.annee} · ${o.auteur}${o.fictif ? ' · œuvre imaginée (fiction)' : ''}`),
+    el('p', { class: 'avis' }, `${o.date ?? o.annee} · ${o.auteur}${o.fictif ? ' · œuvre imaginée (fiction)' : ''}`),
     el('p', { class: `etiquette rarete-${o.rarete || 'commune'}` }, `${typeDe(o).icone} ${etiquette(o)}${bonus ? ` · +${bonus} amélioration(s) de rareté` : ''}`),
     el('p', {}, o.description),
     el('p', {}, `Le saviez-vous ? ${o.anecdote}`),
@@ -831,14 +770,8 @@ async function terminer() {
 }
 
 // ───────── Commandes ─────────
-document.addEventListener('keydown', (e) => {
-  if (enquete && (e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('inspectable')) {
-    e.preventDefault();
-    return inspecter(e.target);
-  }
-  // Pas de raccourcis de déplacement : on se déplace en touchant le plan
-  // (les cases sont des boutons, donc aussi utilisables avec Tab + Entrée).
-});
+// Pas de raccourcis de déplacement : on se déplace en touchant le plan
+// (les cases sont des boutons, donc aussi utilisables avec Tab + Entrée).
 $('main').addEventListener('click', () => { etat.clics++; });
 $('#bouton-son').addEventListener('click', (e) => {
   const muet = basculerMuet();
@@ -875,6 +808,5 @@ if (aile === 'futur') {
   const visite = (lire(CLES.progression, {}).parties || 0) + 1;
   dire(`Pingu te souhaite la bienvenue pour ta ${visite === 1 ? '1re' : `${visite}e`} visite du musée.`, 'info', 'C3');
 }
-majCompteurEnquete();
 majAmeliorations();
 rafraichir();

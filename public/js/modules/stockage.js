@@ -2,7 +2,7 @@
 // Aucune clé ne contient de pseudo ni d'identifiant : rien ne relie un visiteur à un score du classement.
 // Ces données restent sur l'appareil et ne sont jamais envoyées au serveur.
 export const CLES = {
-  progression: 'musee.progression',          // jetons, œuvres vues, anomalies trouvées (phases 3 et 4)
+  progression: 'musee.progression',          // nombre de parties, œuvres vues, Pingu battus
   reglages: 'musee.reglages',                // réglages d'accessibilité choisis par le visiteur
   audienceRefusee: 'musee.audience-refusee', // opposition à la mesure d'audience
 };

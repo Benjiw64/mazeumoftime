@@ -35,4 +35,4 @@ Elle fonctionne entièrement dans le navigateur, sans service externe et sans en
 Fichiers : `public/js/modules/casino.js`, `public/js/modules/ia-conservateur.js`, `public/js/modules/catalogue.js`, et l'intégration dans `public/js/pages/aile.js`.
 
 ## Intégration au projet principal
-Le casino est branché sur la boucle principale du jeu. On lit une œuvre (défi national), on choisit de garder ou de parier, et le résultat change le combat final contre Pingu (défi KPS). Les anomalies trouvées (défi CESI) rapportent aussi des améliorations.
+Le casino est branché sur la boucle principale du jeu. On lit une œuvre (défi national), on choisit de garder ou de parier, et le résultat change le combat final contre Pingu (défi KPS).

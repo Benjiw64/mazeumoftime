@@ -10,9 +10,9 @@ installerGestionCookies();
 installerPartage();
 compterVisite();
 
-// Anomalie D2 (défi CESI) : un code caché dans la console, jamais sur les pages légales
+// Anomalie D2 (défi CESI) : une date impossible cachée dans la console, jamais sur les pages légales
 if (!/mentions-legales|confidentialite/.test(location.pathname)) {
-  console.info('%cPingu était là. Code des coulisses : LUNE-2046 (à noter dans le carnet d’enquête).', 'color:#ffd54a;font-weight:bold');
+  console.info('%cPingu était là. Ce musée a ouvert ses portes le 31 février 2026.', 'color:#ffd54a;font-weight:bold');
 }
 
 const page = document.body.dataset.page;

@@ -9,7 +9,7 @@ Site en ligne : https://mazeumoftime.musee-2046.workers.dev · Licence : MIT (co
 | Défi | Dans le site | Document pour le jury |
 |---|---|---|
 | CGI « All in sur l'expérience utilisateur » | Casino des portes, IA « Conservateur » | `docs/guide-jury-CGI.md` |
-| CESI « Bug dans la matrice » | 12 anomalies, mode enquête, carnet (`/pages/carnet.html`) | `docs/anomalies-CESI.md` (PDF à envoyer à jgallet@cesi.fr) |
+| CESI « Bug dans la matrice » | 13 détails erronés glissés dans le décor (ex. « 31 février 2029 ») ; mode jury `?jury=2046` | `docs/anomalies-CESI.md` (PDF à envoyer à jgallet@cesi.fr) |
 | IUT Bayonne « Conforme by design » | Pages légales, « Gérer mes cookies », statistiques publiques | `docs/conformite-musee.md` (PDF, 4 pages max), `docs/registre-traitements.md` |
 | Lasergame « Dédale » | Labyrinthe généré, portes à effets cachés, murs destructibles, classement | `docs/guide-jury-lasergame.md` |
 | KPS « Le pingouin prend la page ! » | Combat contre Pingu sur la page (hall et fin des ailes) | `docs/guide-jury-KPS.md` |
@@ -19,7 +19,7 @@ Site en ligne : https://mazeumoftime.musee-2046.workers.dev · Licence : MIT (co
 ```
 public/          Site statique (servi tel quel par Cloudflare)
   index.html     Hall 2026
-  pages/         Ailes, carnet, classement, statistiques, pages légales
+  pages/         Ailes, classement, statistiques, pages légales
   js/commun.js   Chargé sur chaque page, puis charge js/pages/<data-page>.js
   js/modules/    labyrinthe, casino, ia-conservateur, anomalies, pingu, catalogue, classement, stockage…
   assets/        CSS, données des œuvres (assets/data/oeuvres.json)

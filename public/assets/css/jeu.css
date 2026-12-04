@@ -104,9 +104,7 @@ button.case.touchable:hover .badge, button.case.touchable:focus-visible .badge {
 .journal li.echec { color: var(--danger); }
 .journal li.effet, .journal li.alerte { color: var(--vermillon); }
 
-/* Mode enquête (défi CESI) */
-.mode-enquete .inspectable { cursor: zoom-in; outline: 1px dashed var(--encre-douce); outline-offset: 2px; }
-.mode-enquete .inspectable:hover, .mode-enquete .inspectable:focus-visible { outline: 2px solid var(--vermillon); }
+/* Détails erronés volontaires (défi CESI) : visibles seulement en mode jury */
 .jury [data-anomalie] { outline: 3px dashed #ff2fbf !important; outline-offset: 2px; }
 .ombre-pingu { width: 1rem; height: 1.4rem; margin-left: 0.3rem; vertical-align: middle; opacity: 0.55; }
 

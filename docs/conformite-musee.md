@@ -19,7 +19,7 @@ Responsable de traitement : Katavicular Mogged (directeur de la publication : Be
 |---|---|---|---|---|---|---|
 | T1 | Classement public | Afficher les meilleurs scores | Intérêt légitime (6.1.f) ; publication facultative | Pseudo, score, date | **30 jours max** | Public ; Cloudflare |
 | T2 | Mesure d'audience | Compter les pages vues | Intérêt légitime ; exemptée de consentement (§ 3) | Chemin de la page, nombre de vues par jour, minute de la dernière vue | 13 mois | Public (page Statistiques) ; Cloudflare |
-| T3 | Données locales | Progression du jeu et réglages | Strictement nécessaire (art. 82 LIL) | Nombre de parties, œuvres vues, anomalies trouvées, Pingu battus, réglages | Jusqu'à effacement | Aucun : rien ne quitte l'appareil |
+| T3 | Données locales | Progression du jeu et réglages | Strictement nécessaire (art. 82 LIL) | Nombre de parties, œuvres vues, Pingu battus, réglages | Jusqu'à effacement | Aucun : rien ne quitte l'appareil |
 | T4 | Hébergement | Acheminer et protéger le site | Intérêt légitime | Adresse IP, traitée par Cloudflare uniquement | Selon Cloudflare [À VÉRIFIER] | Cloudflare |
 | T5 | Liens de partage | Partager le site | Aucune donnée avant le clic | — | — | Réseau choisi, après le clic |
 
