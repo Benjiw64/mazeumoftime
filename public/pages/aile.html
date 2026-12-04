@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aile du musée · Musée des réussites de l'Humanité</title>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/jeu.css">
+  <link rel="stylesheet" href="/assets/css/pingu.css">
+</head>
+<body data-page="aile">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ffd54a"/><circle cx="22" cy="12" r="11" fill="#142057"/></svg>Musée 2006 → 2046</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/pages/aile.html?aile=passe">Aile Passé</a></li>
+        <li><a href="/pages/aile.html?aile=futur">Aile Futur</a></li>
+        <li><a href="/pages/classement.html">Classement</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="jeu">
+    <h1 id="titre-aile">Aile du musée</h1>
+    <p class="avis">Touche une salle voisine sur le plan pour t'y rendre. Porte ouverte : tu passes. 🔒 Porte verrouillée : à gagner au casino. ? Porte mystère : bonus, piège… ou surprise. ⛏ Mur fissuré : à casser pour 2 jetons.</p>
+
+    <section class="hud" aria-label="Tableau de bord">
+      <dl>
+        <div><dt>Jetons</dt><dd id="hud-jetons">0</dd></div>
+        <div><dt>Temps</dt><dd id="hud-temps">0:00</dd></div>
+        <div><dt>Portes</dt><dd id="hud-portes">0</dd></div>
+        <div><dt>Œuvres lues</dt><dd id="hud-oeuvres">0</dd></div>
+        <div><dt>Graine</dt><dd id="hud-graine">—</dd></div>
+        <div><dt>Anomalies</dt><dd id="compteur-anomalies">0</dd></div>
+      </dl>
+      <div class="actions">
+        <button type="button" id="bouton-enquete" class="secondaire" aria-pressed="false">Mode enquête</button>
+        <button type="button" id="bouton-indice" class="secondaire">Indice (2 jetons)</button>
+        <a class="bouton secondaire" href="/pages/carnet.html">Carnet d'enquête</a>
+        <button type="button" id="bouton-son" class="secondaire" aria-pressed="false">Couper le son</button>
+      </div>
+    </section>
+    <p class="avis">Nos souvenirs du futur s'effacent : des anomalies se sont glissées dans le musée. Active le mode enquête pour les signaler.</p>
+
+    <div class="jeu-grille">
+      <section class="zone-carte" aria-labelledby="titre-carte">
+        <h2 id="titre-carte">Plan</h2>
+        <div id="carte" class="carte-lab" role="group" aria-label="Plan : touche une salle voisine pour t'y rendre"></div>
+        <p id="carte-texte" class="avis"></p>
+        <p class="legende avis">Le plan ne montre que les salles atteignables en 1 ou 2 portes. Rareté des œuvres : <span class="badge rarete-commune">commune</span> <span class="badge rarete-rare">rare</span> <span class="badge rarete-epique">épique</span> <span class="badge rarete-legendaire">légendaire</span> (+0 à +3 jetons à la lecture). Types : ✚ santé · ☄ espace · ⚛ science · ⌨ numérique · ✆ communication · ❦ climat · ϟ énergie · ☺ société · ? à venir.</p>
+        <h3>Tes choix à venir</h3>
+        <ul id="choix" class="choix"></ul>
+      </section>
+
+      <section class="zone-salle" aria-labelledby="titre-salle">
+        <h2 id="titre-salle">Salle</h2>
+        <div id="oeuvres" class="cartes"></div>
+        <p id="recommandation" class="avis"></p>
+      </section>
+    </div>
+
+    <section aria-labelledby="titre-journal">
+      <h2 id="titre-journal">Le Conservateur</h2>
+      <ul id="journal" class="journal" aria-live="polite"></ul>
+    </section>
+
+    <section id="fin" class="carte" hidden aria-labelledby="titre-fin">
+      <h2 id="titre-fin" tabindex="-1">Sortie atteinte !</h2>
+      <p>Score : <span id="fin-score" class="score-final">0</span></p>
+      <p id="fin-pingu"></p>
+      <p id="fin-stats"></p>
+      <div id="fin-formulaire"></div>
+      <div class="actions">
+        <a id="autre-aile" class="bouton" href="/">Visiter l'autre aile</a>
+        <a id="rejouer" class="bouton secondaire" href="?">Nouvelle partie</a>
+        <a id="meme-graine" class="bouton secondaire" href="?">Rejouer ce labyrinthe</a>
+        <a class="bouton secondaire" href="/pages/classement.html">Voir le classement</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogue-oeuvre" aria-labelledby="oeuvre-titre">
+    <div id="oeuvre-corps"></div>
+    <div class="actions"><button type="button" class="secondaire" data-fermer>Fermer</button></div>
+  </dialog>
+
+  <dialog id="dialogue-casino" aria-labelledby="casino-titre">
+    <h2 id="casino-titre">Casino de la porte</h2>
+    <p id="casino-porte"></p>
+    <fieldset>
+      <legend>Choisis ton jeu</legend>
+      <div id="casino-jeux"></div>
+    </fieldset>
+    <label for="casino-mise">Mise (en jetons de curiosité)</label>
+    <input type="number" id="casino-mise" min="1" max="5" value="1" inputmode="numeric">
+    <p id="casino-ia" class="avis"></p>
+    <p id="casino-resultat" class="resultat" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" id="casino-jouer">Jouer</button>
+      <button type="button" id="casino-continuer" hidden>Continuer</button>
+      <button type="button" id="casino-renoncer" class="secondaire">Renoncer</button>
+    </div>
+    <p class="avis">Jetons fictifs uniquement : aucun argent réel, rien à acheter.</p>
+  </dialog>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales et pratiques">
+      <ul>
+        <li><a href="/pages/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite.html">Confidentialité</a></li>
+        <li><button type="button" class="lien" data-ouvrir-cookies>Gérer mes cookies</button></li>
+        <li><a href="/pages/accessibilite.html">Accessibilité</a></li>
+        <li><a href="/pages/statistiques.html">Statistiques</a></li>
+        <li><a href="/pages/plan-du-site.html">Plan du site</a></li>
+      </ul>
+    </nav>
+    <p>Nuit de l'Info 2026 · [NOM ÉQUIPE] · Code sous licence MIT</p>
+  </footer>
+  <script type="module" src="/js/commun.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "salles": {
+    "passe": ["2024-2026", "2021-2023", "2018-2020", "2015-2017", "2012-2014", "2009-2011", "2006-2008"],
+    "futur": ["2027-2029", "2030-2032", "2033-2035", "2036-2038", "2039-2041", "2042-2044", "2045-2046"]
+  },
+  "oeuvres": [
+    {
+      "id": "p-2009-kepler",
+      "type": "espace", "rarete": "commune",
+      "aile": "passe", "annee": 2009, "salle": "2009-2011",
+      "titre": "Le télescope Kepler, chasseur de planètes",
+      "auteur": "NASA",
+      "description": "Lancé en mars 2009, Kepler surveille en continu la lumière de plus de 150 000 étoiles pour repérer les minuscules baisses d'éclat causées par le passage d'une planète.",
+      "anecdote": "Il a permis de confirmer plus de 2 600 exoplanètes avant la fin de sa mission en 2018.",
+      "tags": ["espace", "science"], "visuel": "svg:telescope",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2016-alphago",
+      "type": "numerique", "rarete": "rare",
+      "aile": "passe", "annee": 2016, "salle": "2015-2017",
+      "titre": "AlphaGo bat un champion de go",
+      "auteur": "DeepMind",
+      "description": "En mars 2016, le programme AlphaGo bat Lee Sedol, l'un des meilleurs joueurs de go au monde, 4 parties à 1. Le go était réputé bien trop complexe pour une machine.",
+      "anecdote": "Son 37e coup de la deuxième partie a d'abord été pris pour une erreur par les commentateurs.",
+      "tags": ["numerique", "science"], "visuel": "svg:go",
+      "interaction": {
+        "type": "quiz", "question": "Quel score final AlphaGo a-t-il obtenu contre Lee Sedol ?",
+        "choix": ["4 parties à 1", "5 parties à 0", "3 parties à 2"], "bonne": 0
+      },
+      "verifie": true
+    },
+    {
+      "id": "p-2022-dart",
+      "type": "espace", "rarete": "epique",
+      "aile": "passe", "annee": 2022, "salle": "2021-2023",
+      "titre": "DART dévie un astéroïde",
+      "auteur": "NASA et Johns Hopkins APL",
+      "description": "Le 26 septembre 2022, la sonde DART percute volontairement le petit astéroïde Dimorphos. Son orbite autour de Didymos raccourcit d'une demi-heure environ : c'est le premier test réussi de défense planétaire.",
+      "anecdote": "Les deux astéroïdes ne menaçaient pas la Terre : ils ont été choisis justement parce que le test était sans danger.",
+      "tags": ["espace", "science"], "visuel": "svg:comete",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2024-alphafold",
+      "type": "science", "rarete": "legendaire",
+      "aile": "passe", "annee": 2024, "salle": "2024-2026",
+      "titre": "Prix Nobel pour la forme des protéines",
+      "auteur": "David Baker, Demis Hassabis et John Jumper",
+      "description": "Le prix Nobel de chimie 2024 récompense la conception de protéines par ordinateur et la prédiction de leur forme en 3D par l'intelligence artificielle AlphaFold, un problème resté ouvert pendant 50 ans.",
+      "anecdote": "Les structures prédites par AlphaFold sont en accès libre pour les chercheurs du monde entier.",
+      "tags": ["sante", "science", "numerique"], "visuel": "svg:adn",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2007-smartphone",
+      "type": "communication", "rarete": "rare",
+      "aile": "passe", "annee": 2007, "salle": "2006-2008",
+      "titre": "Le smartphone à écran tactile grand public",
+      "auteur": "Apple, puis toute l'industrie",
+      "description": "Présenté en janvier 2007, l'iPhone popularise l'écran tactile multipoint. En quelques années, le téléphone devient un ordinateur de poche pour des milliards de personnes.",
+      "anecdote": "Le premier modèle ne permettait pas d'installer d'applications : l'App Store n'arrive qu'en 2008.",
+      "tags": ["communication", "objets"], "visuel": "svg:telephone",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2008-bitcoin",
+      "type": "numerique", "rarete": "commune",
+      "aile": "passe", "annee": 2008, "salle": "2006-2008",
+      "titre": "La chaîne de blocs",
+      "auteur": "Satoshi Nakamoto (pseudonyme)",
+      "description": "Le 31 octobre 2008, un document signé d'un pseudonyme décrit Bitcoin, une monnaie numérique sans banque centrale reposant sur un registre partagé et infalsifiable.",
+      "anecdote": "On ne sait toujours pas qui se cache derrière le nom de Satoshi Nakamoto.",
+      "tags": ["numerique", "economie"], "visuel": "svg:chaine",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2012-higgs",
+      "type": "science", "rarete": "legendaire",
+      "aile": "passe", "annee": 2012, "salle": "2012-2014",
+      "titre": "La découverte du boson de Higgs",
+      "auteur": "CERN, expériences ATLAS et CMS",
+      "description": "Le 4 juillet 2012, le CERN annonce l'observation d'une particule prédite depuis 1964 et qui explique pourquoi les particules élémentaires ont une masse.",
+      "anecdote": "Peter Higgs et François Englert reçoivent le prix Nobel de physique dès 2013.",
+      "tags": ["physique", "science"], "visuel": "svg:atome",
+      "interaction": {
+        "type": "quiz", "question": "Dans quel laboratoire le boson de Higgs a-t-il été observé ?",
+        "choix": ["Au CERN, près de Genève", "À la NASA", "À l'Institut Pasteur"], "bonne": 0
+      },
+      "verifie": true
+    },
+    {
+      "id": "p-2012-crispr",
+      "type": "sante", "rarete": "epique",
+      "aile": "passe", "annee": 2012, "salle": "2012-2014",
+      "titre": "Les ciseaux génétiques CRISPR-Cas9",
+      "auteur": "Emmanuelle Charpentier et Jennifer Doudna",
+      "description": "En 2012, deux chercheuses montrent qu'un mécanisme de défense des bactéries peut couper l'ADN à un endroit choisi. La biologie gagne un outil d'une précision inédite.",
+      "anecdote": "Elles reçoivent le prix Nobel de chimie en 2020, un prix scientifique remis pour la première fois à deux femmes seules.",
+      "tags": ["sante", "biologie"], "visuel": "svg:adn",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2014-philae",
+      "type": "espace", "rarete": "rare",
+      "aile": "passe", "annee": 2014, "salle": "2012-2014",
+      "titre": "Philae se pose sur une comète",
+      "auteur": "Agence spatiale européenne, mission Rosetta",
+      "description": "Le 12 novembre 2014, le petit robot Philae se pose sur la comète 67P/Tchourioumov-Guérassimenko, après dix ans de voyage. Une première dans l'histoire.",
+      "anecdote": "Philae a rebondi plusieurs fois avant de s'immobiliser à l'ombre d'une falaise.",
+      "tags": ["espace"], "visuel": "svg:comete",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2015-ondes",
+      "type": "science", "rarete": "epique",
+      "aile": "passe", "annee": 2015, "salle": "2015-2017",
+      "titre": "Les ondes gravitationnelles détectées",
+      "auteur": "Collaborations LIGO et Virgo",
+      "description": "Le 14 septembre 2015, des détecteurs captent un frémissement de l'espace-temps causé par la fusion de deux trous noirs, un siècle après la prédiction d'Einstein.",
+      "anecdote": "La découverte n'est annoncée qu'en février 2016, après des mois de vérifications.",
+      "tags": ["physique", "espace"], "visuel": "svg:ondes",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2019-trou-noir",
+      "type": "espace", "rarete": "legendaire",
+      "aile": "passe", "annee": 2019, "salle": "2018-2020",
+      "titre": "La première image d'un trou noir",
+      "auteur": "Event Horizon Telescope",
+      "description": "Le 10 avril 2019, un réseau mondial de radiotélescopes dévoile l'ombre du trou noir au centre de la galaxie M87 : un anneau de lumière autour d'un disque noir.",
+      "anecdote": "Pour obtenir cette image, des télescopes répartis sur plusieurs continents ont fonctionné comme un seul instrument de la taille de la Terre.",
+      "tags": ["espace", "science"], "visuel": "svg:anneau",
+      "interaction": {
+        "type": "quiz", "question": "Comment les télescopes ont-ils réussi cette image ?",
+        "choix": ["En travaillant ensemble comme un télescope géant", "Grâce à une seule caméra spatiale", "En dessinant l'image à la main"], "bonne": 0
+      },
+      "verifie": true
+    },
+    {
+      "id": "p-2020-arnm",
+      "type": "sante", "rarete": "epique",
+      "aile": "passe", "annee": 2020, "salle": "2018-2020",
+      "titre": "Les vaccins à ARN messager",
+      "auteur": "Katalin Karikó, Drew Weissman et de nombreuses équipes",
+      "description": "Fin 2020, les premiers vaccins à ARN messager contre la Covid-19 sont autorisés, moins d'un an après l'identification du virus, grâce à des décennies de recherche.",
+      "anecdote": "Katalin Karikó et Drew Weissman reçoivent le prix Nobel de médecine en 2023.",
+      "tags": ["sante"], "visuel": "svg:seringue",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "p-2021-webb",
+      "type": "espace", "rarete": "rare",
+      "aile": "passe", "annee": 2021, "salle": "2021-2023",
+      "titre": "Le télescope spatial James Webb",
+      "auteur": "NASA, Agence spatiale européenne, Agence spatiale canadienne",
+      "description": "Lancé le 25 décembre 2021 par une fusée Ariane 5, ce télescope observe l'univers en infrarouge et révèle des galaxies formées peu après le Big Bang.",
+      "anecdote": "Son miroir de 6,5 mètres a dû voyager replié, comme un origami, avant de se déployer dans l'espace.",
+      "tags": ["espace"], "visuel": "svg:telescope",
+      "interaction": { "type": "lecture", "secondes": 8 }, "verifie": true
+    },
+    {
+      "id": "f-2027-a-venir-1",
+      "type": "a-definir", "rarete": "commune",
+      "aile": "futur", "annee": 2027, "salle": "2027-2029", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°1 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2028-a-venir-2",
+      "type": "a-definir", "rarete": "rare",
+      "aile": "futur", "annee": 2028, "salle": "2027-2029", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°2 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2030-a-venir-3",
+      "type": "a-definir", "rarete": "commune",
+      "aile": "futur", "annee": 2030, "salle": "2030-2032", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°3 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2032-a-venir-4",
+      "type": "a-definir", "rarete": "rare",
+      "aile": "futur", "annee": 2032, "salle": "2030-2032", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°4 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2033-a-venir-5",
+      "type": "a-definir", "rarete": "commune",
+      "aile": "futur", "annee": 2033, "salle": "2033-2035", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°5 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2035-a-venir-6",
+      "type": "a-definir", "rarete": "epique",
+      "aile": "futur", "annee": 2035, "salle": "2033-2035", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°6 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2036-a-venir-7",
+      "type": "a-definir", "rarete": "commune",
+      "aile": "futur", "annee": 2036, "salle": "2036-2038", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°7 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2038-a-venir-8",
+      "type": "a-definir", "rarete": "rare",
+      "aile": "futur", "annee": 2038, "salle": "2036-2038", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°8 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2040-a-venir-9",
+      "type": "a-definir", "rarete": "epique",
+      "aile": "futur", "annee": 2040, "salle": "2039-2041", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°9 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2042-a-venir-10",
+      "type": "a-definir", "rarete": "commune",
+      "aile": "futur", "annee": 2042, "salle": "2042-2044", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°10 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2044-a-venir-11",
+      "type": "a-definir", "rarete": "rare",
+      "aile": "futur", "annee": 2044, "salle": "2042-2044", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°11 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    },
+    {
+      "id": "f-2046-a-venir-12",
+      "type": "a-definir", "rarete": "legendaire",
+      "aile": "futur", "annee": 2046, "salle": "2045-2046", "fictif": true, "provisoire": true,
+      "titre": "Innovation du futur n°12 (à venir)",
+      "auteur": "[À compléter par l'équipe]",
+      "description": "[Fiche provisoire : l'équipe fournira bientôt le texte de cette innovation imaginée.]",
+      "anecdote": "[À compléter]",
+      "tags": ["a-definir"], "visuel": "svg:a-venir",
+      "interaction": { "type": "lecture", "secondes": 5 }, "verifie": true
+    }
+  ]
+}

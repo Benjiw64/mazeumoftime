@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classement · Musée des réussites de l'Humanité</title>
+  <link rel="stylesheet" href="/assets/css/base.css">
+</head>
+<body data-page="classement">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ffd54a"/><circle cx="22" cy="12" r="11" fill="#142057"/></svg>Musée 2006 → 2046</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/pages/aile.html?aile=passe">Aile Passé</a></li>
+        <li><a href="/pages/aile.html?aile=futur">Aile Futur</a></li>
+        <li><a href="/pages/classement.html" aria-current="page">Classement</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1>Classement des visiteurs</h1>
+    <p>Les 50 meilleurs scores des 30 derniers jours. Chaque score est <strong>supprimé automatiquement 30 jours</strong> après sa publication. Aucun compte : un score publié ne peut plus être relié à son auteur.</p>
+    <p class="avis">Pour publier ton score, termine une partie. Pour faire retirer un pseudo, écris à [EMAIL DE CONTACT] (voir la <a href="/pages/confidentialite.html#classement">politique de confidentialité</a>).</p>
+    <p id="etat-classement" role="status">Chargement…</p>
+    <h2>Aile Passé · 2026 → 2006</h2>
+    <div class="tableau-defilant">
+      <table id="tableau-passe">
+        <caption class="visuellement-cache">Classement de l'aile Passé : rang, pseudo, score et date</caption>
+        <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th><th scope="col">Date</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h2>Aile Futur · 2026 → 2046</h2>
+    <div class="tableau-defilant">
+      <table id="tableau-futur">
+        <caption class="visuellement-cache">Classement de l'aile Futur : rang, pseudo, score et date</caption>
+        <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th><th scope="col">Date</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales et pratiques">
+      <ul>
+        <li><a href="/pages/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite.html">Confidentialité</a></li>
+        <li><button type="button" class="lien" data-ouvrir-cookies>Gérer mes cookies</button></li>
+        <li><a href="/pages/accessibilite.html">Accessibilité</a></li>
+        <li><a href="/pages/statistiques.html">Statistiques</a></li>
+        <li><a href="/pages/plan-du-site.html">Plan du site</a></li>
+      </ul>
+    </nav>
+    <p>Partager : <a data-partage="bluesky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a> · <a data-partage="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a data-partage="facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a> <button type="button" class="lien" data-partage-natif hidden>· Autre…</button></p>
+    <p>Nuit de l'Info 2026 · [NOM ÉQUIPE] · Code sous licence MIT</p>
+  </footer>
+  <script type="module" src="/js/commun.js"></script>
+</body>
+</html>

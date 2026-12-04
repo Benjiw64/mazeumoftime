@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistiques · Musée des réussites de l'Humanité</title>
+  <link rel="stylesheet" href="/assets/css/base.css">
+</head>
+<body data-page="statistiques">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ffd54a"/><circle cx="22" cy="12" r="11" fill="#142057"/></svg>Musée 2006 → 2046</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/pages/aile.html?aile=passe">Aile Passé</a></li>
+        <li><a href="/pages/aile.html?aile=futur">Aile Futur</a></li>
+        <li><a href="/pages/classement.html">Classement</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1>Statistiques de visite (publiques)</h1>
+    <p>Notre mesure d'audience est faite maison : elle compte les pages vues par jour, <strong>sans cookie, sans adresse IP, sans identifiant</strong>. Elle ne permet pas de suivre un visiteur. Données conservées 13 mois.</p>
+    <p class="avis">Visite témoin : ouvre une page du site, puis reviens ici et clique sur « Actualiser ». La colonne « Dernière visite » affiche l'heure à la minute près. Le stockage peut mettre jusqu'à une minute à se mettre à jour.</p>
+    <p><button type="button" id="rafraichir">Actualiser</button></p>
+    <p id="etat-stats" role="status"></p>
+    <div class="tableau-defilant">
+      <table id="tableau-stats">
+        <caption class="visuellement-cache">Pages vues : page, aujourd'hui, total, dernière visite</caption>
+        <thead><tr><th scope="col">Page</th><th scope="col">Aujourd'hui</th><th scope="col">Total (13 mois)</th><th scope="col">Dernière visite</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales et pratiques">
+      <ul>
+        <li><a href="/pages/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite.html">Confidentialité</a></li>
+        <li><button type="button" class="lien" data-ouvrir-cookies>Gérer mes cookies</button></li>
+        <li><a href="/pages/accessibilite.html">Accessibilité</a></li>
+        <li><a href="/pages/statistiques.html" aria-current="page">Statistiques</a></li>
+        <li><a href="/pages/plan-du-site.html">Plan du site</a></li>
+      </ul>
+    </nav>
+    <p>Partager : <a data-partage="bluesky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a> · <a data-partage="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a data-partage="facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a> <button type="button" class="lien" data-partage-natif hidden>· Autre…</button></p>
+    <p>Nuit de l'Info 2026 · [NOM ÉQUIPE] · Code sous licence MIT</p>
+  </footer>
+  <script type="module" src="/js/commun.js"></script>
+</body>
+</html>

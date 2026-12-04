@@ -1,0 +1,49 @@
+/* Combat contre Pingu (défi KPS) : calque transparent posé sur la page */
+.arene { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.arene > * { position: absolute; margin: 0; }
+
+.pingu-joueur {
+  left: 0; top: 0; width: 22px; height: 30px;
+  border-radius: 11px 11px 4px 4px;
+  background: linear-gradient(var(--lune) 0 40%, #3a6df0 40%);
+  box-shadow: 0 0 0 2px #142057;
+}
+.pingu-joueur.invulnerable { opacity: .45; }
+
+.pingu-boss { left: 0; top: 0; width: 64px; height: 64px; }
+.pingu-boss svg { width: 100%; height: 100%; display: block; }
+.pingu-boss.glitch svg { filter: drop-shadow(3px 0 #0ff) drop-shadow(-3px 0 #f0f); transform: skewX(-12deg); }
+.pingu-boss.vaincu svg { transform: rotate(90deg); opacity: .6; }
+
+.projectile { left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; }
+.boule { background: #eef6ff; box-shadow: 0 0 0 2px #7fb3ff; }
+.jeton-vol { background: var(--lune); box-shadow: 0 0 0 2px #b8860b; }
+
+.pingu-pv { top: 8px; left: 50%; transform: translateX(-50%); width: min(60vw, 420px); height: 14px; accent-color: var(--danger); }
+.pingu-vies, .pingu-statut {
+  left: 50%; transform: translateX(-50%); max-width: 92vw;
+  background: rgb(0 0 0 / .78); color: #fff; padding: .15rem .7rem; border-radius: 8px; font-weight: 700; text-align: center;
+}
+.pingu-vies { top: 28px; }
+.pingu-statut { bottom: 68px; }
+.pingu-statut:empty { display: none; }
+
+.pingu-commandes { bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: .4rem; pointer-events: auto; }
+.pingu-commandes button { min-width: 48px; min-height: 48px; font-size: 1.2rem; touch-action: none; }
+
+.pingu-panneau {
+  inset: 0; margin: auto; width: min(92vw, 560px); height: fit-content; max-height: 90vh; overflow: auto;
+  pointer-events: auto; background: var(--surface); color: var(--texte);
+  border: 2px solid var(--lune); border-radius: var(--rayon); padding: 1rem 1.25rem; box-shadow: 0 10px 40px rgb(0 0 0 / .5);
+}
+.pingu-panneau[hidden] { display: none; }
+
+/* Les éléments de la page pendant le combat */
+.combat-pingu main p, .combat-pingu main li, .combat-pingu main dd, .combat-pingu main .case { transition: opacity .2s; }
+.pingu-fissure { outline: 2px dashed var(--danger); outline-offset: 2px; }
+.pingu-brise { visibility: hidden; }
+.pingu-rebond { transform: translateY(4px); }
+.arene-futur .pingu-pv { accent-color: var(--accent); }
+
+.animations-reduites .pingu-boss.glitch svg { filter: none; transform: none; }
+.animations-reduites .pingu-rebond { transform: none; }

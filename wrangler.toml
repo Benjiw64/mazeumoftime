@@ -1,0 +1,20 @@
+name = "musee-2046"
+main = "worker/index.js"
+compatibility_date = "2025-11-01"
+
+# Fichiers du site, servis directement par Cloudflare
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# Pas de journaux applicatifs : aucune requête (donc aucune IP) n'est enregistrée par notre code
+[observability]
+enabled = false
+
+# Stockage clé-valeur (classement 30 jours + compteurs d'audience). Créer avec :
+#   npx wrangler kv namespace create KV
+# puis coller l'identifiant obtenu ci-dessous.
+[[kv_namespaces]]
+binding = "KV"
+id = "A_REMPLACER_PAR_L_ID_DU_NAMESPACE"

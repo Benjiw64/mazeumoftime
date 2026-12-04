@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibilité · Musée des réussites de l'Humanité</title>
+  <link rel="stylesheet" href="/assets/css/base.css">
+</head>
+<body data-page="accessibilite">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ffd54a"/><circle cx="22" cy="12" r="11" fill="#142057"/></svg>Musée 2006 → 2046</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/">Hall</a></li>
+        <li><a href="/pages/aile.html?aile=passe">Aile Passé</a></li>
+        <li><a href="/pages/aile.html?aile=futur">Aile Futur</a></li>
+        <li><a href="/pages/classement.html">Classement</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1>Accessibilité</h1>
+    <p>Le musée doit être ouvert à toutes et tous. Ces réglages s'appliquent à tout le site, jeux compris, et restent enregistrés sur ton appareil.</p>
+    <form id="form-reglages" class="carte">
+      <fieldset>
+        <legend>Mes réglages</legend>
+        <label class="case"><input type="checkbox" name="animationsReduites"> Réduire les animations et les effets de glitch</label>
+        <label class="case"><input type="checkbox" name="contrasteEleve"> Contraste élevé</label>
+        <label class="case"><input type="checkbox" name="daltonisme"> Couleurs adaptées au daltonisme</label>
+        <label class="case"><input type="checkbox" name="texteAgrandi"> Texte agrandi</label>
+      </fieldset>
+      <p id="message-reglages" class="succes" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>Ce que nous faisons</h2>
+    <ul>
+      <li>Navigation complète au clavier, lien d'évitement, focus visible.</li>
+      <li>Réglage « réduire les animations » du système respecté automatiquement.</li>
+      <li>Aucun clignotement de plus de 3 éclairs par seconde.</li>
+      <li>Contrastes visés : niveau AA des WCAG.</li>
+      <li>Les mini-jeux proposent un mode simplifié.</li>
+    </ul>
+    <p class="avis">Ce site n'a pas fait l'objet d'un audit d'accessibilité. Signale-nous tout problème : [EMAIL DE CONTACT].</p>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales et pratiques">
+      <ul>
+        <li><a href="/pages/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite.html">Confidentialité</a></li>
+        <li><button type="button" class="lien" data-ouvrir-cookies>Gérer mes cookies</button></li>
+        <li><a href="/pages/accessibilite.html" aria-current="page">Accessibilité</a></li>
+        <li><a href="/pages/statistiques.html">Statistiques</a></li>
+        <li><a href="/pages/plan-du-site.html">Plan du site</a></li>
+      </ul>
+    </nav>
+    <p>Nuit de l'Info 2026 · [NOM ÉQUIPE] · Code sous licence MIT</p>
+  </footer>
+  <script type="module" src="/js/commun.js"></script>
+</body>
+</html>

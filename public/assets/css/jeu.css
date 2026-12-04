@@ -1,0 +1,79 @@
+/* Styles du labyrinthe-musée. Aile Passé : rétro. Aile Futur : froide et glitchée. */
+
+.aile-passe h1, .aile-passe h2, .aile-passe .hud dd { font-family: var(--police-mono); letter-spacing: 0.04em; }
+.aile-futur { --lune: #9ff3ff; --accent: #d2b8ff; }
+@media (prefers-color-scheme: light) {
+  .aile-futur:not(.contraste-eleve) { --lune: #005f73; --accent: #5b2a9e; }
+}
+
+.hud { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); }
+.hud dl { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; }
+.hud dt { font-size: 0.8rem; color: var(--texte-doux); }
+.hud dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
+
+.jeu-grille { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 50rem) { .jeu-grille { grid-template-columns: minmax(14rem, 1fr) 2fr; } }
+
+.carte-lab { display: grid; aspect-ratio: 1; max-width: 26rem; border: 3px solid var(--lune); background: #050a1e; }
+.carte-lab .case { display: grid; place-items: center; align-content: center; gap: 2px; border: 2px solid transparent; color: #ffd54a; font-size: 1.1rem; min-height: 3rem; }
+.case.inconnue { background: repeating-linear-gradient(45deg, #070d26 0 6px, #0b1433 6px 12px); }
+.case.portee-2 { background: #142057; }
+.case.portee-1 { background: #22348c; }
+.case.visitee { box-shadow: inset 0 0 0 2px rgb(127 220 255 / .35); }
+.case .marque { line-height: 1; }
+button.case { font: inherit; color: #ffd54a; cursor: pointer; padding: 0; border-radius: 0; min-height: 3rem; touch-action: manipulation; }
+button.case.touchable { background: #2e47b8; box-shadow: inset 0 0 0 3px var(--accent); }
+button.case.touchable:hover, button.case.touchable:focus-visible { background: #3d5ad6; outline: 3px solid var(--lune); outline-offset: -3px; }
+.case .porte-icone { font-size: .9rem; line-height: 1; }
+.case.fissure-n { border-top: 2px dashed #ff8a8a; }
+.case.fissure-e { border-right: 2px dashed #ff8a8a; }
+.case.fissure-s { border-bottom: 2px dashed #ff8a8a; }
+.case.fissure-o { border-left: 2px dashed #ff8a8a; }
+.case .ombre svg { width: 12px; height: 16px; }
+.badges { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; }
+.badge { display: inline-grid; place-items: center; min-width: 1.3em; padding: 0 .25em; border-radius: 6px; font-size: .8rem; font-weight: 700; line-height: 1.4; }
+.badge.lue { opacity: .45; }
+.rarete-commune.badge { background: #c3c9e8; color: #0b1230; }
+.rarete-rare.badge { background: #4da3ff; color: #04122b; }
+.rarete-epique.badge { background: #b57bff; color: #1a0633; }
+.rarete-legendaire.badge { background: #ffb300; color: #2a1a00; }
+.etiquette { font-weight: 700; margin: 0 0 .4rem; }
+.etiquette.rarete-rare { color: #4da3ff; }
+.etiquette.rarete-epique { color: #b57bff; }
+.etiquette.rarete-legendaire { color: #ffb300; }
+.choix { padding-left: 1.2rem; font-size: .9rem; }
+.choix li { margin-bottom: .3rem; }
+.case.actuelle { background: #7fdcff; color: #0b1230; }
+.case.mur-n { border-top-color: #ffd54a; }
+.case.mur-e { border-right-color: #ffd54a; }
+.case.mur-s { border-bottom-color: #ffd54a; }
+.case.mur-o { border-left-color: #ffd54a; }
+
+.oeuvre h3 { margin: 0.5rem 0 0.25rem; font-size: 1rem; }
+.oeuvre p { margin: 0 0 0.5rem; }
+.visuel { display: block; width: 100%; border-radius: 8px; }
+.visuel.grand { max-height: 11rem; }
+
+.porte-n { grid-area: n; }
+.porte-e { grid-area: e; }
+.porte-s { grid-area: s; }
+.porte-o { grid-area: o; }
+
+.journal { list-style: none; margin: 0; padding: 0; }
+.journal li { padding: 0.3rem 0; border-bottom: 1px dashed var(--bordure); }
+.journal li.succes { color: var(--succes); }
+.journal li.echec { color: var(--danger); }
+.journal li.effet { color: var(--accent); }
+
+/* Mode enquête (défi CESI) */
+.mode-enquete .inspectable { cursor: zoom-in; outline: 1px dotted var(--accent); outline-offset: 2px; }
+.mode-enquete .inspectable:hover, .mode-enquete .inspectable:focus-visible { outline: 3px solid var(--lune); }
+.jury [data-anomalie] { outline: 3px dashed #ff4fd8 !important; outline-offset: 2px; }
+.infos-salle { grid-column: 1 / -1; }
+.infos-salle p { margin: 0 0 0.25rem; }
+.ombre-pingu { width: 1rem; height: 1.4rem; margin-left: 0.3rem; vertical-align: middle; opacity: 0.55; }
+
+#casino-jeux label { font-weight: normal; }
+.resultat { min-height: 3em; font-size: 1.1rem; font-weight: 700; color: var(--lune); }
+.score-final { font-size: 2.5rem; font-weight: 800; color: var(--lune); }
+fieldset { border: 1px solid var(--bordure); border-radius: 8px; }

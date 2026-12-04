@@ -1,0 +1,36 @@
+# « Le pingouin prend la page ! » · guide pour le jury KPS
+
+## Où jouer
+- **Uniquement au bout de chaque aile** (`/pages/aile.html?aile=passe` ou `?aile=futur`) : Pingu apparaît quand le joueur atteint la sortie (★) et le combat se joue sur la page du labyrinthe. Pour le voir vite, utiliser `?aile=passe&jury=2046` et suivre le chemin vers la sortie.
+- **Combat limité** : 90 s pour Pingu du Passé, 120 s pour Pingu du Futur, une seule revanche. La visite complète des deux ailes reste sous 30 minutes.
+
+Pas de canvas ni de page séparée : un calque transparent est posé sur la page, et le jeu lit à chaque image la position réelle des éléments HTML (`getBoundingClientRect`).
+
+## Les éléments HTML détournés
+| Élément de la page | Rôle dans le jeu |
+|---|---|
+| `h1`, `h2`, `h3`, logo | Plateformes solides et indestructibles |
+| `p`, `li`, `dd` (tableau de bord), cases du plan | Plateformes **et boucliers** : ils arrêtent les boules de neige, se fissurent au premier impact (pointillés rouges) puis disparaissent au second |
+| `button`, liens-boutons, liens du menu | **Tremplins** : sauter dessus fait rebondir très haut, et le bouton s'enfonce |
+| `<progress>` | Barre de vie de Pingu |
+| Bas de la fenêtre | Sol |
+
+Sur la page du labyrinthe, le terrain change à chaque partie, puisque le plan et les salles sont générés aléatoirement.
+
+## Pingu
+- Dessiné par l'équipe en SVG : nœud papillon pour **Pingu du Passé** (rétro), visière pour **Pingu du Futur**.
+- **Histoire** : gardien des souvenirs, il vérifie que le visiteur les mérite. Il y a une scène de victoire (« Tu mérites ces souvenirs ») et une scène de défaite (« Pingu garde les souvenirs… pour cette fois »). Battre les deux Pingu débloque une **fin spéciale**, affichée aussi dans le hall.
+- **Pingu du Passé** : 30 points de vie, une boule de neige visée toutes les 1,5 s environ, déplacement lent.
+- **Pingu du Futur** : 50 points de vie, rafales de 3 boules, déplacements par sauts « glitch ». Pas de malus aléatoire : la difficulté vient seulement de sa résistance et de ses tirs.
+- **La curiosité est récompensée** : les jetons gagnés dans le labyrinthe donnent des vies (3 de base, +1 tous les 5 jetons, 5 au maximum), et les œuvres lues augmentent les dégâts (+1 toutes les 4 œuvres, 3 au maximum). Une victoire rapporte des points au classement : 300 dans l'aile Passé, 500 dans l'aile Futur, plus 50 par vie restante.
+
+## Commandes et accessibilité
+- **Clavier** : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d'une plateforme, X ou K pour lancer un jeton (légèrement attiré par Pingu), Échap pour la pause.
+- **Tactile** : boutons de 48 px en bas de l'écran.
+- **Jamais bloquant** : « Passer le combat » dans l'introduction et dans la pause, une revanche, une durée maximale avec compte à rebours affiché, et pause automatique si l'onglet est masqué.
+- **Lecteurs d'écran** : l'état du combat est annoncé (zone `role="status"`), et les panneaux sont des dialogues qui reçoivent le focus.
+- **Animations réduites** : jeu ralenti de 25 %, sans effet glitch ni rebond visuel. Aucun clignotement.
+- **Après le combat**, tout est rétabli : éléments réaffichés et défilement réactivé.
+
+## Fichiers
+`public/js/modules/pingu.js` (moteur et Pingu en SVG), `public/assets/css/pingu.css`,  l'intégration dans `public/js/pages/aile.js` (fonction `terminer`).
