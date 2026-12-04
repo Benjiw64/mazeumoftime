@@ -5,9 +5,9 @@
 
 ## 1. Le site et ses statistiques
 
-- **URL du site** : [URL DU SITE]
-- **Statistiques en lecture publique** : [URL DU SITE]/pages/statistiques.html, sans compte ni mot de passe.
-- **Page à visiter pour le test du jury** : [URL DU SITE]/pages/plan-du-site.html. Après la visite, il faut cliquer sur « Actualiser » dans la page Statistiques. La ligne `/pages/plan-du-site.html` augmente alors de 1, et sa colonne « Dernière visite » affiche la minute de la visite (la mise à jour du stockage peut prendre jusqu'à une minute).
+- **URL du site** : https://mazeumoftime.musee-2046.workers.dev
+- **Statistiques en lecture publique** : https://mazeumoftime.musee-2046.workers.dev/pages/statistiques.html, sans compte ni mot de passe.
+- **Page à visiter pour le test du jury** : https://mazeumoftime.musee-2046.workers.dev/pages/plan-du-site.html. Après la visite, il faut cliquer sur « Actualiser » dans la page Statistiques. La ligne `/pages/plan-du-site.html` augmente alors de 1, et sa colonne « Dernière visite » affiche la minute de la visite (la mise à jour du stockage peut prendre jusqu'à une minute).
   - Le compteur est désactivé si le navigateur envoie le signal Global Privacy Control (GPC) ou si l'on s'est opposé à la mesure dans « Gérer mes cookies ». Le jury doit donc faire le test avec un navigateur standard.
 - Le site est un jeu : un labyrinthe-musée des innovations de 2006 à 2046. Il fonctionne **sans compte, sans cookie et sans base de données de joueurs**. C'est une expérience ponctuelle, pour laquelle nous n'avons rien besoin de savoir sur le visiteur.
 

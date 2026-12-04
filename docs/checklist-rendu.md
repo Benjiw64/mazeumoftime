@@ -1,13 +1,15 @@
 # Checklist de rendu (avant 8h01)
 
 ## À remplir par l'équipe
-- [ ] Remplacer `[NOM ÉQUIPE]`, `[ÉTABLISSEMENT]`, `[EMAIL DE CONTACT]`, `[URL DU SITE]` et `[URL DU DÉPÔT]` partout (rechercher « [ » dans `public/` et `docs/`).
+- [x] Adresse du site (https://mazeumoftime.musee-2046.workers.dev) et du dépôt (https://github.com/Benjiw64/mazeumoftime) reportées partout.
+- [ ] Remplacer `[NOM ÉQUIPE]`, `[ÉTABLISSEMENT]` et `[EMAIL DE CONTACT]` partout (rechercher « [ » dans `public/` et `docs/`).
 - [ ] Mentions légales : directeur de publication, et adresse de l'hébergeur Cloudflare, Inc.
 - [ ] Vérifier sur la politique de Cloudflare la durée de conservation des IP et le cadre de transfert, puis retirer les mentions [À VÉRIFIER].
 - [ ] Remplacer les 12 fiches provisoires de l'aile Futur dans `oeuvres.json` (voir le README).
 
 ## Déploiement
-- [ ] Créer l'espace de stockage KV, copier son identifiant dans `wrangler.toml`, puis lancer `npx wrangler deploy`.
+- [x] Créer l'espace de stockage KV, copier son identifiant dans `wrangler.toml`, puis lancer `npx wrangler deploy`.
+- [ ] Relier Cloudflare au dépôt GitHub (Workers & Pages → mazeumoftime → Settings → Build) pour que chaque envoi redéploie le site.
 - [ ] Ouvrir le site en ligne : le hall, les deux ailes, le carnet, le classement, les statistiques et les pages légales s'affichent.
 - [ ] Aucune erreur dans la console du navigateur, hormis le message volontaire de l'anomalie D2.
 - [ ] Aucun cookie dans le panneau Stockage, et aucune requête vers un autre domaine.

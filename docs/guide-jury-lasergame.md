@@ -1,6 +1,6 @@
 # Guide jury · Lasergame Evolution « Dédale emagresal of ze night »
 
-Site : [URL DU SITE]/pages/aile.html?aile=passe · Dépôt : [LIEN DU DÉPÔT]
+Site : https://mazeumoftime.musee-2046.workers.dev/pages/aile.html?aile=passe · Dépôt : https://github.com/Benjiw64/mazeumoftime
 
 ## Principe
 Un labyrinthe 2D de salles de musée, généré à chaque partie : 5×5 pour l'aile Passé, 6×6 pour l'aile Futur. Le joueur part de 2026 et cherche la sortie (★), qui est la salle la plus éloignée. Une salle contient au plus une œuvre, si bien que la plupart des salles sont vides. Il faut choisir son chemin.

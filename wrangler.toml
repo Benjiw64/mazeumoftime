@@ -1,6 +1,8 @@
 name = "mazeumoftime"
 main = "worker/index.js"
 compatibility_date = "2025-11-01"
+workers_dev = true    # adresse publique mazeumoftime.<compte>.workers.dev
+preview_urls = false  # pas d'adresses publiques supplémentaires par version
 
 # Fichiers du site, servis directement par Cloudflare
 [assets]
