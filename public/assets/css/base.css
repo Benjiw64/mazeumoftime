@@ -1,26 +1,29 @@
-/* Direction artistique : le guide imprimé d'un musée.
-   Papier crème, encre, un seul rouge de signalétique ; serif pour les titres,
-   machine à écrire pour les étiquettes. Polices système uniquement (aucune police externe). */
+/* Mise en page : le guide imprimé d'un musée (serif pour les titres, machine à écrire pour les étiquettes,
+   angles droits, filets fins). Couleurs : le musée de nuit, bleu nuit et jaune lune.
+   Polices système uniquement (aucune police externe).
+   Les noms de variables viennent de la mise en page « papier » : --papier = fond, --encre = texte,
+   --vermillon = couleur d'accent (ici le jaune lune), --sur-accent = texte posé sur l'accent. */
 
 :root {
-  --papier: #f1ebdd;
-  --papier-2: #e8e0cd;
-  --encre: #1d1b17;
-  --encre-douce: #5b554a;
-  --filet: #cfc4ad;
-  --vermillon: #c23a1e;
-  --vert-musee: #2f5d4e;
+  --papier: #0b1230;
+  --papier-2: #0f1840;
+  --encre: #f4f6ff;
+  --encre-douce: #c3c9e8;
+  --filet: #3a4a9a;
+  --vermillon: #ffd54a;
+  --sur-accent: #0b1230;
+  --vert-musee: #7fdcff;
 
   /* Noms historiques gardés pour les autres feuilles (jeu.css, pingu.css) */
   --fond: var(--papier);
-  --surface: #f8f4ea;
+  --surface: #142057;
   --texte: var(--encre);
   --texte-doux: var(--encre-douce);
   --bordure: var(--filet);
   --lune: var(--vermillon);
   --accent: var(--vert-musee);
-  --danger: #a8281b;
-  --succes: #2c6b3a;
+  --danger: #ff8a8a;
+  --succes: #8cf0a8;
 
   --rayon: 0;
   --espace: 1rem;
@@ -29,29 +32,30 @@
   --machine: "Courier Prime", "Cascadia Mono", Consolas, "Courier New", ui-monospace, monospace;
   --police: var(--texte-courant);
   --police-mono: var(--machine);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-/* Le musée la nuit : mêmes règles, encre et papier inversés */
-@media (prefers-color-scheme: dark) {
+/* Le même musée en plein jour */
+@media (prefers-color-scheme: light) {
   :root:not(.contraste-eleve) {
-    --papier: #16140f;
-    --papier-2: #1f1c16;
-    --encre: #ece3cf;
-    --encre-douce: #b3a98f;
-    --filet: #3d3729;
-    --vermillon: #ff7752;
-    --vert-musee: #8fc7b0;
-    --surface: #1c1913;
-    --danger: #ff8f7a;
-    --succes: #8fd19c;
-    color-scheme: dark;
+    --papier: #f3f5ff;
+    --papier-2: #e6eafb;
+    --encre: #0b1230;
+    --encre-douce: #39406a;
+    --filet: #b9c2ee;
+    --vermillon: #8a5d00;
+    --sur-accent: #ffffff;
+    --vert-musee: #0b5f86;
+    --surface: #ffffff;
+    --danger: #a40000;
+    --succes: #0d6b2b;
+    color-scheme: light;
   }
 }
 
 /* Réglages d'accessibilité (classes posées par js/modules/accessibilite.js) */
-.contraste-eleve { --papier: #fff; --papier-2: #fff; --surface: #fff; --encre: #000; --encre-douce: #000; --filet: #000; --vermillon: #a00000; --vert-musee: #003d2b; --fond: #fff; --texte: #000; --texte-doux: #000; --bordure: #000; }
-.daltonisme { --danger: #b35c00; --succes: #1f5fbf; --vermillon: #b35c00; }
+.contraste-eleve { --papier: #000; --papier-2: #000; --surface: #000; --encre: #fff; --encre-douce: #fff; --filet: #fff; --vermillon: #ffee00; --sur-accent: #000; --vert-musee: #00ffff; --fond: #000; --texte: #fff; --texte-doux: #fff; --bordure: #fff; }
+.daltonisme { --danger: #ff9e3d; --succes: #4da6ff; }
 .texte-agrandi { font-size: 125%; }
 .animations-reduites *, .animations-reduites *::before, .animations-reduites *::after {
   animation-duration: 0.01ms !important;
@@ -69,7 +73,7 @@ body {
 }
 main { flex: 1; width: min(68rem, 100% - 2.5rem); margin-inline: auto; padding-block: 2.5rem 3.5rem; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; color: var(--encre); letter-spacing: -0.01em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; color: var(--vermillon); letter-spacing: -0.01em; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); margin: 0 0 1rem; }
 h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); margin: 2.25rem 0 0.75rem; }
 h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
@@ -78,7 +82,7 @@ a { color: var(--encre); text-decoration-color: var(--vermillon); text-decoratio
 a:hover { color: var(--vermillon); }
 :focus-visible { outline: 3px solid var(--vermillon); outline-offset: 3px; }
 img, svg { max-width: 100%; height: auto; }
-::selection { background: var(--vermillon); color: var(--papier); }
+::selection { background: var(--vermillon); color: var(--sur-accent); }
 
 .lien-evitement { position: absolute; left: -999px; top: 0; padding: 0.5rem 1rem; background: var(--encre); color: var(--papier); z-index: 100; }
 .lien-evitement:focus { left: 1rem; }
@@ -95,8 +99,8 @@ img, svg { max-width: 100%; height: auto; }
   border-bottom: 3px double var(--encre);
 }
 .logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--encre); text-decoration: none; letter-spacing: -0.01em; }
-.logo svg { display: none; }
-.logo::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.55rem; background: var(--vermillon); vertical-align: 0.02em; }
+.logo { display: inline-flex; align-items: center; gap: 0.55rem; }
+.logo svg { width: 1.7rem; height: 1.7rem; }
 .entete ul, .pied ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; }
 .entete nav a { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--encre-douce); }
 .entete nav a:hover, .entete nav a[aria-current="page"] { color: var(--encre); text-decoration: underline; text-decoration-color: var(--vermillon); text-decoration-thickness: 2px; }
@@ -111,12 +115,12 @@ img, svg { max-width: 100%; height: auto; }
 /* Boutons : à plat, encre pleine ; le secondaire est un simple cadre */
 .bouton, button {
   font: 700 0.8rem/1.2 var(--machine); letter-spacing: 0.1em; text-transform: uppercase;
-  cursor: pointer; padding: 0.75rem 1.1rem; border: 1.5px solid var(--encre); border-radius: 0;
-  background: var(--encre); color: var(--papier);
+  cursor: pointer; padding: 0.75rem 1.1rem; border: 1.5px solid var(--vermillon); border-radius: 0;
+  background: var(--vermillon); color: var(--sur-accent);
   transition: background-color 0.15s, color 0.15s;
 }
 .bouton { display: inline-block; text-decoration: none; }
-.bouton:hover, button:hover:not(:disabled) { background: var(--vermillon); border-color: var(--vermillon); color: #fff; }
+.bouton:hover, button:hover:not(:disabled) { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .bouton.secondaire, button.secondaire { background: transparent; color: var(--encre); }
 .bouton.secondaire:hover, button.secondaire:hover:not(:disabled) { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
