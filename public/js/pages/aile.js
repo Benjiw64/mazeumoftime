@@ -9,6 +9,7 @@ import { animationsReduites } from '../modules/accessibilite.js';
 import { modeJury } from '../modules/anomalies.js';
 import { lancerCombat } from '../modules/pingu.js';
 import { typeDe, rareteDe, etiquette } from '../modules/catalogue.js';
+import { pictogramme } from '../modules/pictos.js';
 
 const PARAMETRES = {
   passe: { nom: 'Aile Passé · 2026 → 2006', largeur: 5, hauteur: 5, base: 0.55, maxEchecs: 2, futur: false },
@@ -146,9 +147,13 @@ function visuel(oeuvre, classe = '', variation = 0) {
   const encre = '#1d1b17';
   const svg = creer('svg', { viewBox: '0 0 100 56', class: `visuel ${classe}`, 'aria-hidden': 'true' });
   const forme = h % 3;
+  // Pictogramme dessiné de l'œuvre (fusée, ADN, galaxie…) ; à défaut, une forme abstraite
+  const picto = pictogramme(oeuvre.visuel, creer, { E: encre, C: `hsl(${teinte} 42% 38%)`, D: `hsl(${(teinte + 170) % 360} 60% 45%)` });
+  const groupe = creer('g', { transform: 'translate(54 5) scale(1.05)' });
+  if (picto) groupe.append(...picto);
   svg.append(
     creer('rect', { width: 100, height: 56, fill: `hsl(${teinte} 30% 84%)` }),
-    forme === 0
+    picto ? groupe : forme === 0
       ? creer('circle', { cx: 62 + (h % 18), cy: 22, r: 17, fill: `hsl(${teinte} 42% 38%)` })
       : forme === 1
         ? creer('rect', { x: 52 + (h % 14), y: 6, width: 30, height: 30, fill: `hsl(${teinte} 42% 38%)` })
@@ -218,7 +223,8 @@ function dessinerCarte() {
   }
 
   for (const c of lab.cellules) {
-    const p = voisines.has(c.i) ? 1 : portee.get(c.i);
+    // Pendant le combat final, tout le labyrinthe est dévoilé : ses salles servent de plateformes
+    const p = voisines.has(c.i) ? 1 : portee.get(c.i) ?? (etat.revele ? 3 : undefined);
     // Les salles hors de portée restent des cases inconnues (on peut toujours compter le plan)
     if (p === undefined) {
       carte.append(el('div', { class: 'case inconnue', 'aria-hidden': 'true' }));
@@ -734,7 +740,15 @@ async function terminer() {
   majAmeliorations();
 
   // Combat final dans la page (défi KPS) ; toujours passable, jamais bloquant
+  // Pour le combat : labyrinthe entier dévoilé et mise en page « tout sur un écran »
+  // (le plan au centre, ses rangées de salles servent d'étages de plateformes)
+  const pleinEcranAvant = document.body.classList.contains('plein-ecran');
+  etat.revele = true;
+  document.body.classList.add('plein-ecran', 'combat-en-cours');
+  dessinerCarte();
   const combat = await lancerCombat({ aile, forces: etat.forces });
+  document.body.classList.remove('combat-en-cours');
+  if (!pleinEcranAvant) document.body.classList.remove('plein-ecran');
   const bonus = combat.victoire ? (aile === 'futur' ? 500 : 300) + combat.vies * 50 : 0;
   // Les salles découvertes (et non les portes franchies) rapportent des points : impossible de gonfler
   // son score en faisant des allers-retours entre deux salles.

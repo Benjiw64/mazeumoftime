@@ -32,7 +32,9 @@ Sur la page du labyrinthe, le terrain change à chaque partie, puisque le plan e
   Celui qui fonce vers la sortie sans rien lire arrive lent, fragile et peu dangereux. Les améliorations non réparties sont distribuées automatiquement avant le combat. Une victoire rapporte des points au classement : 300 dans l'aile Passé, 500 dans l'aile Futur, plus 50 par vie restante.
 
 ## Commandes et accessibilité
-- **Clavier** : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d'une plateforme, X ou K pour tirer (le projectile est légèrement attiré par Pingu), Échap pour la pause.
+- **Commandes simplifiées** : ← → pour bouger, ↑ ou Espace pour sauter (un second appui en l'air donne un double saut, pour monter d'un étage à l'autre), ↓ pour descendre, Échap pour la pause. **Le tir est automatique** : le joueur ne s'occupe que de se placer et d'esquiver.
+- **Rappel permanent** : les commandes et la légende des plateformes restent affichées au-dessus des boutons pendant tout le combat (trait jaune = sol solide, trait bleu = bouclier fragile, bouton = tremplin).
+- **Tout le labyrinthe est dévoilé** pendant le combat, et la page passe en mise en page « tout sur un écran » : les rangées de salles du plan forment des étages de plateformes.
 - **Tactile** : boutons de 48 px en bas de l'écran.
 - **Jamais bloquant** : « Passer le combat » dans l'introduction et dans la pause, une revanche, une durée maximale avec compte à rebours affiché, et pause automatique si l'onglet est masqué.
 - **Lecteurs d'écran** : l'état du combat est annoncé (zone `role="status"`), et les panneaux sont des dialogues qui reçoivent le focus.

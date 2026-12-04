@@ -25,9 +25,9 @@
   left: 50%; transform: translateX(-50%); max-width: 92vw;
   background: rgb(0 0 0 / .78); color: #fff; padding: .15rem .7rem; border-radius: 8px; font-weight: 700; text-align: center;
 }
-.pingu-vies { bottom: 64px; right: 8px; left: auto; transform: none; text-align: right; }
+.pingu-vies { top: 8px; right: 8px; left: auto; transform: none; text-align: right; }
 .pingu-nom { white-space: nowrap; }
-.pingu-statut { bottom: 104px; }
+.pingu-statut { bottom: 118px; }
 .pingu-statut:empty { display: none; }
 
 .pingu-commandes { bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: .4rem; pointer-events: auto; }
@@ -40,8 +40,19 @@
 }
 .pingu-panneau[hidden] { display: none; }
 
-/* Les éléments de la page pendant le combat */
+/* Rappel des commandes, toujours visible pendant le combat */
+.pingu-aide {
+  bottom: 62px; left: 50%; transform: translateX(-50%); max-width: min(92vw, 44rem); white-space: pre-line;
+  background: rgb(0 0 0 / .72); color: #fff; padding: .3rem .8rem; text-align: center;
+  font-family: var(--machine); font-size: .72rem; line-height: 1.5;
+}
+
+/* Les éléments de la page pendant le combat : on voit clairement ce qui sert de sol */
 .combat-pingu main p, .combat-pingu main li, .combat-pingu main dd, .combat-pingu main .case { transition: opacity .2s; }
+.combat-pingu :is(main h1, main h2, main h3) { box-shadow: inset 0 4px 0 #ffd54a; }
+.combat-pingu :is(main p, main li, main dd, main .case) { box-shadow: inset 0 3px 0 #7fdcff; }
+.combat-pingu :is(main button, main a.bouton) { box-shadow: 0 0 0 2px #8cf0a8; }
+.combat-pingu .case.portee-3 { background: var(--surface); }
 .pingu-fissure { outline: 2px dashed var(--danger); outline-offset: 2px; }
 .pingu-brise { visibility: hidden; }
 .pingu-rebond { transform: translateY(4px); }

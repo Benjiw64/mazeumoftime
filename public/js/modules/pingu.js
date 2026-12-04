@@ -19,11 +19,16 @@ const NIVEAUX = {
   passe: { nom: 'Pingu du Passé', pv: 30, cadence: 1.5, vitesseBoule: 240, rafale: 1, vitesse: 0.55, duree: 90 },
   futur: { nom: 'Pingu du Futur', pv: 50, cadence: 0.95, vitesseBoule: 320, rafale: 3, vitesse: 0.9, duree: 120 },
 };
+// Commandes simplifiées : se déplacer, sauter (deux fois de suite possible), descendre.
+// Le tir est automatique (vers Pingu), il n'y a donc pas de touche de tir.
 const TOUCHES = {
   ArrowLeft: 'g', q: 'g', a: 'g', ArrowRight: 'd', d: 'd',
   ArrowUp: 'saut', z: 'saut', w: 'saut', ' ': 'saut', ArrowDown: 'bas', s: 'bas',
-  x: 'tir', k: 'tir', f: 'tir',
 };
+const AIDE = '← → bouger · ↑ / Espace sauter (×2 en l’air) · ↓ descendre · tir auto · Échap pause\n'
+  + 'trait jaune = sol solide · trait bleu = bouclier fragile · bouton = tremplin';
+const SAUT = 820;        // hauteur d'un saut ≈ 200 px, de quoi passer d'une rangée du plan à la suivante
+const DOUBLE_SAUT = 700; // second saut en l'air
 
 function el(balise, attributs = {}, texte = '') {
   const n = document.createElement(balise);
@@ -90,28 +95,35 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
     const statut = el('p', { class: 'pingu-statut', role: 'status', 'aria-live': 'polite' });
     const panneau = el('div', { class: 'pingu-panneau', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pingu-titre' });
     const commandes = el('div', { class: 'pingu-commandes', role: 'group', 'aria-label': 'Commandes tactiles du combat' });
-    for (const [action, texte, nom] of [['g', '←', 'Gauche'], ['d', '→', 'Droite'], ['saut', '⤒', 'Sauter'], ['bas', '⤓', 'Descendre'], ['tir', '✦', 'Lancer un jeton']]) {
+    for (const [action, texte, nom] of [['g', '←', 'Gauche'], ['d', '→', 'Droite'], ['saut', '↑', 'Sauter'], ['bas', '↓', 'Descendre']]) {
       const b = el('button', { type: 'button', 'aria-label': nom, 'data-action': action }, texte);
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); touches.add(action); });
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        touches.add(action);
+        if (action === 'saut') sautDemande = true;
+      });
       for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => touches.delete(action));
       commandes.append(b);
     }
     const bPause = el('button', { type: 'button' }, 'Pause');
     bPause.addEventListener('click', () => pause());
     commandes.append(bPause);
-    arene.append(bandeauPingu, vies, statut, joueur, pingu, commandes, panneau);
+    // Rappel des commandes, affiché en permanence pendant le combat
+    const aide = el('p', { class: 'pingu-aide' }, AIDE);
+    arene.append(bandeauPingu, aide, vies, statut, joueur, pingu, commandes, panneau);
 
     // ───── État ─────
     const touches = new Set();
     const pvElements = new WeakMap();
     const brises = new Set();
     let J, P, boules, tirs, mode = 'intro', dernier = 0, raf = 0, dernierPalier = 4, restant = N.duree, revanches = 1;
+    let sautDemande = false; // un appui = un saut (permet le double saut)
 
     function reinitialiser() {
       for (const e of brises) e.classList.remove('pingu-brise', 'pingu-fissure');
       brises.clear();
       for (const p of document.querySelectorAll('.projectile')) p.remove();
-      J = { x: 30, y: innerHeight - 90, vx: 0, vy: 0, l: 22, h: 30, sol: false, vies: viesMax, invuln: 0, recharge: 0 };
+      J = { x: 30, y: innerHeight - 90, vx: 0, vy: 0, l: 22, h: 30, sol: false, vies: viesMax, invuln: 0, recharge: 0.5, sautsEnLair: 1 };
       P = { x: innerWidth / 2, y: 80, l: 64, h: 64, pv: N.pv, t: 0, tir: 2.5, glitch: 0 };
       boules = []; tirs = [];
       barre.value = N.pv;
@@ -164,7 +176,11 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
       // Joueur
       const dx = (touches.has('d') ? 1 : 0) - (touches.has('g') ? 1 : 0);
       J.vx = dx * vitesseMarche * tempo;
-      if (touches.has('saut') && J.sol) { J.vy = -640; J.sol = false; }
+      if (sautDemande) {
+        if (J.sol) { J.vy = -SAUT; J.sol = false; J.sautsEnLair = 1; }
+        else if (J.sautsEnLair > 0) { J.vy = -DOUBLE_SAUT; J.sautsEnLair--; }
+        sautDemande = false;
+      }
       J.vy += 1700 * dt;
       const ancienBas = J.y + J.h;
       J.x = Math.max(0, Math.min(W - J.l, J.x + J.vx * dt));
@@ -179,16 +195,16 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
               d.e.classList.add('pingu-rebond');
               setTimeout(() => d.e.classList.remove('pingu-rebond'), 180);
               jouerSon('porte');
-            } else { J.vy = 0; J.sol = true; }
+            } else { J.vy = 0; J.sol = true; J.sautsEnLair = 1; }
             break;
           }
         }
       }
-      if (J.y + J.h >= H - 2) { J.y = H - 2 - J.h; J.vy = 0; J.sol = true; }
+      if (J.y + J.h >= H - 2) { J.y = H - 2 - J.h; J.vy = 0; J.sol = true; J.sautsEnLair = 1; }
       if (J.y < 0) { J.y = 0; J.vy = 0; }
       J.invuln -= dt;
       J.recharge -= dt;
-      if (touches.has('tir') && J.recharge <= 0) {
+      if (J.recharge <= 0) { // tir automatique vers Pingu
         J.recharge = cadenceTir;
         const cx = J.x + J.l / 2, cy = J.y;
         const vx = P.x + P.l / 2 - cx, vy = P.y + P.h / 2 - cy, n = Math.hypot(vx, vy) || 1;
@@ -301,7 +317,7 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
           ? `Tu n’as pris aucune amélioration en route : ${viesMax} vies, ${degats} dégât par tir, et tu es lent. Bon courage…`
           : `Tes améliorations : ${viesMax} vies, ${affichage(degats)} dégât${degats > 1 ? 's' : ''} par tir, vitesse ${niveau('vitesse')}/${FORCE_MAX}.`,
         `Le combat dure au plus ${N.duree} secondes, avec une seule revanche possible.`,
-        'Commandes : ← → ou Q D pour marcher, ↑ Z ou Espace pour sauter, ↓ ou S pour descendre d’une plateforme, X ou K pour lancer un jeton, Échap pour la pause. Boutons tactiles en bas de l’écran.',
+        'Commandes : ← → pour te déplacer, ↑ ou Espace pour sauter (appuie une deuxième fois en l’air pour monter encore), ↓ pour descendre d’un étage. Tu tires tout seul vers Pingu : concentre-toi sur les esquives. Boutons tactiles en bas de l’écran.',
       ];
       if (futur) texte.splice(3, 0, 'Pingu du Futur est plus résistant, lance ses boules de neige par trois et se déplace par sauts.');
       panneauAvec(`${N.nom} t’attend !`, texte, [['Combattre', jouer], ['Passer le combat (sans bonus)', () => fermer({ victoire: false, passe: true }), true]]);
@@ -346,6 +362,7 @@ export function lancerCombat({ aile = 'passe', forces = {}, annoncer = () => {} 
       if (mode !== 'jeu' || !action) return;
       e.preventDefault();
       e.stopPropagation();
+      if (action === 'saut' && !e.repeat) sautDemande = true;
       touches.add(action);
     }
     function clavierHaut(e) {
